@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.login{display:grid;gap:12px;max-width:380px;margin-top:22px}.login label{display:grid;gap:6px;font-weight:600;color:#fff}.login input{min-height:46px;border-radius:12px;border:1px solid #fff3;background:#fff1;color:#fff;padding:0 14px;font:inherit}.login .note{color:#fffc}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.75 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
@@ -636,6 +637,12 @@ html[dir=ltr] body{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,san
     <div class="tag">لوحة التحكم</div>
     <h1>إدارة موقع كلمة</h1>
     <p class="lead" style="margin-top:12px" id="adm-who">هذي الصفحة لصاحب الشركة وفريقه فقط.</p>
+    <form id="login" class="login" hidden autocomplete="on">
+      <label>الإيميل<input id="lg-email" type="email" dir="ltr" autocomplete="username" required></label>
+      <label>كلمة السر<input id="lg-pw" type="password" dir="ltr" autocomplete="current-password" required></label>
+      <button class="btn c" type="submit">دخول</button><p class="note" id="lg-st" role="status"></p>
+    </form>
+    <button class="btn o" type="button" id="logout" hidden style="margin-top:16px;color:#fff;border-color:#fff6">تسجيل خروج</button>
   </div></div>
   <div class="band" id="adm" hidden><div class="wrap">
     <div class="tabs" role="tablist" id="tabs">
@@ -694,6 +701,8 @@ html[dir=ltr] body{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,san
 
 <a class="wa" data-wa href="https://wa.me/97335489798" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
+<script src="js/supabase.js"></script>
+<script src="js/kdb.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -722,7 +731,7 @@ const safeUrl=u=>typeof u=='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:'';
 const waNum=()=>String((SITE.text||{}).whatsapp||T0.whatsapp).replace(/\D/g,'')||T0.whatsapp;
 const waLink=t=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const okImg=u=>typeof u=='string'&&/^(img\/|clients\/|\/_blob\/)[\w\-./%]+$/.test(u)?u:'';
+const okImg=u=>typeof u=='string'&&(/^(img\/|clients\/|\/_blob\/)[\w\-./%]+$/.test(u)||/^https:\/\/nxprynnfzjnwkwamepoz\.supabase\.co\/storage\/v1\/object\/public\/media\/[\w\-./%]+$/.test(u))?u:'';
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 const I={
@@ -745,7 +754,7 @@ const CAT={live:'بث مباشر',event:'فعاليات',pod:'بودكاست و�
 
 /* ---------- defaults ---------- */
 const T0={};document.querySelectorAll('[data-k]').forEach(e=>{T0[e.dataset.k]=e.textContent.trim()});
-T0.whatsapp='97335489798';T0.siteUrl='https://claude.ai/artifact/7vhMpKXzXQEPno8YZ6ngfG';T0.instDown='';T0.instMax='6';T0.heroImg='img/svc-video.jpg';T0.wedImg='img/svc-photo.jpg';
+T0.whatsapp='97335489798';T0.siteUrl=window.KDB?location.origin+location.pathname:'https://claude.ai/artifact/7vhMpKXzXQEPno8YZ6ngfG';T0.instDown='';T0.instMax='6';T0.heroImg='img/svc-video.jpg';T0.wedImg='img/svc-photo.jpg';
 const sv=(ic,t,d,tags,hot,home)=>({ic,t,d,tags,hot:!!hot,home:!!home});
 const DEF={
 services:[
@@ -867,9 +876,9 @@ function renderSite(){
 renderSite();
 
 /* ---------- galleries (public) ---------- */
-const blob=id=>'/_blob/'+encodeURIComponent(id);
+const blob=id=>/^https:\/\//.test(id||'')?id:window.KDB?KDB.pub(id):'/_blob/'+encodeURIComponent(id);
 const camIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const evCard=e=>`<a href="#g-${esc(e.id)}"><div class="cv">${e.cover?`<img src="${blob(e.cover)}" alt="" loading="lazy">`:camIc}${e.pub===false?'<span class="hid">مخفي</span>':''}<span class="cnt">${AR(e.count||0)} ${L('صورة','photos')}</span>${e.code?`<span class="hid" style="top:auto;bottom:10px;inset-inline-start:auto;inset-inline-end:10px;background:#0F0E12cc">${L('خاص','Private')}</span>`:''}</div><div class="tx"><small>${e.type=='wedding'?L('عرس','Wedding'):L('مناسبة','Event')}${e.date?L(' ، ',', ')+esc(e.date):''}</small><b>${esc(e.name)}</b><span>${L('دوّر على صورك ←','Find your photos →')}</span></div></a>`;
+const evCard=e=>`<a href="#g-${esc(e.id)}"><div class="cv">${e.cover?`<img src="${blob(e.cover)}" alt="" loading="lazy">`:camIc}${e.pub===false?'<span class="hid">مخفي</span>':''}<span class="cnt">${AR(e.count||0)} ${L('صورة','photos')}</span>${isLocked(e)?`<span class="hid" style="top:auto;bottom:10px;inset-inline-start:auto;inset-inline-end:10px;background:#0F0E12cc">${L('خاص','Private')}</span>`:''}</div><div class="tx"><small>${e.type=='wedding'?L('عرس','Wedding'):L('مناسبة','Event')}${e.date?L(' ، ',', ')+esc(e.date):''}</small><b>${esc(e.name)}</b><span>${L('دوّر على صورك ←','Find your photos →')}</span></div></a>`;
 let gseg='all';
 function drawGalleries(msg){
   const vis=events.filter(e=>isAdmin||e.pub!==false);
@@ -916,8 +925,9 @@ function drawPickbar(){
   const ev=events.find(e=>e.id==cur);const nums=a.map(id=>'#'+(photos.findIndex(p=>p.id==id)+1)).join('، ');
   $('pick-send').href=waLink(L('السلام عليكم، هذي الصور اللي اخترتها من معرض ','Hello, these are the photos I picked from the gallery ')+(ev?ev.name:'')+':\n'+nums);
 }
-const unlocked=id=>{try{return sessionStorage.getItem('kalima-code-'+id)=='1'}catch(_){return !!(window.__ul||{})[id]}};
-function setUnlocked(id){try{sessionStorage.setItem('kalima-code-'+id,'1')}catch(_){(window.__ul=window.__ul||{})[id]=1}}
+const unlocked=id=>{try{return sessionStorage.getItem('kalima-code-'+id)||''}catch(_){return (window.__ul||{})[id]||''}};
+function setUnlocked(id,c){c=c||'1';try{sessionStorage.setItem('kalima-code-'+id,c)}catch(_){(window.__ul=window.__ul||{})[id]=c}}
+const isLocked=e=>!!(e&&(e.code||e.locked));
 function pick(id){
   if(id===cur&&unsub)return;
   cur=id;if(unsub){unsub();unsub=null}photos=[];
@@ -925,6 +935,9 @@ function pick(id){
   if(!id||!db)return;
   st('نحمّل الصور…');
   const t=setTimeout(()=>st('الصور تتأخر في التحميل، جرّب بعد شوي.'),10000);
+  const evx=events.find(e=>e.id==id);
+  if(db.unlock&&isLocked(evx)&&!isAdmin){let live=true;unsub=()=>{live=false};
+    db.unlock(id,unlocked(id)).then(r=>{if(!live)return;clearTimeout(t);st('');photos=r.sort((a,b)=>(a.at||0)-(b.at||0));renderGrid(photos,L('كل الصور','All photos')+' ('+AR(photos.length)+')');drawPickbar()},()=>{clearTimeout(t);st('تعذّر تحميل الصور.')});return}
   unsub=db.collection('photos').where('ev','==',id).onSnapshot(s=>{
     if(!s.metadata.fromCache){clearTimeout(t);st('')}
     photos=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));
@@ -940,7 +953,7 @@ function showGallery(id){
   $('gback').href=ev&&ev.type=='wedding'?'#weddings':'#gallery';
   $('gback').textContent=ev&&ev.type=='wedding'?'→ كل الأعراس':'→ كل المعارض';
   const lv=safeUrl(ev&&ev.live);$('g-live').hidden=!lv;if(lv){$('g-live').href=lv;$('g-live').target='_blank';$('g-live').rel='noopener'}
-  const locked=!!(ev&&ev.code)&&!isAdmin&&!unlocked(id);
+  const locked=isLocked(ev)&&!isAdmin&&!unlocked(id);
   $('g-lock').hidden=!locked;$('g-tools').hidden=locked;
   if(locked){pick('');$('ph-title').textContent=L('المعرض خاص','Private gallery');$('ph-grid').innerHTML='<div class="empty">'+L('اكتب رمز المعرض عشان تشوف الصور.','Enter the gallery code to see the photos.')+'</div>';$('pickbar').hidden=true;return}
   pick(ev?id:'');
@@ -991,8 +1004,10 @@ $('ph-selfie').addEventListener('change',findMe);$('ph-upself').addEventListener
 $('ph-all').addEventListener('click',()=>renderGrid(photos,L('كل الصور','All photos')+' ('+AR(photos.length)+')'));
 $('g-unlock').addEventListener('click',()=>{
   const ev=events.find(e=>e.id==cur||location.hash=='#g-'+e.id);if(!ev)return;
-  if($('g-code').value.trim()==String(ev.code).trim()){setUnlocked(ev.id);$('g-code').value='';showGallery(ev.id)}
-  else $('g-lockst').textContent=L('الرمز غلط، تأكد منه وجرّب مرة ثانية.','Wrong code, please try again.');
+  const c=$('g-code').value.trim(),bad=()=>{$('g-lockst').textContent=L('الرمز غلط، تأكد منه وجرّب مرة ثانية.','Wrong code, please try again.')};
+  const ok=()=>{setUnlocked(ev.id,c);$('g-code').value='';$('g-lockst').textContent='';if(cur==ev.id){cur=null}showGallery(ev.id)};
+  if(db&&db.checkCode){$('g-lockst').textContent='…';db.checkCode(ev.id,c).then(v=>v?ok():bad(),bad);return}
+  if(c&&c==String(ev.code||'').trim())ok();else bad();
 });
 $('g-code').addEventListener('keydown',e=>{if(e.key=='Enter')$('g-unlock').click()});
 $('pick-clr').addEventListener('click',()=>{setPicks([]);renderGrid(shown,$('ph-title').textContent)});
@@ -1077,7 +1092,7 @@ adm.addEventListener('change',async e=>{const t=e.target;
   if(t.type=='checkbox'&&t.dataset.path){setP(t.dataset.path,t.checked);markDirty()}
   if(t.dataset.up){const f=t.files[0];t.value='';if(!f||!assets)return;
     $('save-st').textContent='نرفع الصورة…';$('savebar').hidden=false;
-    try{const c=await toCanvas(f,1600);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));const a=await assets.upload(b);setP(t.dataset.up,'/_blob/'+a.id);markDirty();drawEditors()}catch(_){$('save-st').textContent='تعذّر رفع الصورة.'}
+    try{const c=await toCanvas(f,1600);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));const a=await assets.upload(b);setP(t.dataset.up,window.KDB?a.url:'/_blob/'+a.id);markDirty();drawEditors()}catch(_){$('save-st').textContent='تعذّر رفع الصورة.'}
   }
 });
 adm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1215,8 +1230,15 @@ function drawCalAdm(){
 $('langBtn').textContent=lang=='en'?'ع':'EN';
 $('langBtn').addEventListener('click',()=>{try{localStorage.setItem('kalima-lang',lang=='en'?'ar':'en')}catch(_){}location.reload()});
 /* ---------- boot ---------- */
+if(window.KDB){
+  $('login').addEventListener('submit',async e=>{e.preventDefault();$('lg-st').textContent='لحظة…';
+    try{const ok=await KDB.login($('lg-email').value.trim(),$('lg-pw').value);
+      if(ok){location.reload()}else{$('lg-st').textContent='هذا الحساب ما عنده صلاحية إدارة الموقع.';await KDB.logout()}}
+    catch(err){$('lg-st').textContent=/invalid/i.test(err&&err.message||'')?'الإيميل أو كلمة السر غلط.':'ما قدرنا نسجّل الدخول، جرّب مرة ثانية.'}});
+  $('logout').addEventListener('click',async()=>{await KDB.logout();location.reload()});
+}
 (async()=>{
-  if(!window.claude?.use){const su=(SITE.text||{}).siteUrl||T0.siteUrl;if(/^#(g-|admin)/.test(location.hash)){location.replace(su+location.hash);return}
+  if(!window.claude?.use){const su='https://claude.ai/artifact/7vhMpKXzXQEPno8YZ6ngfG';
     drawGalleries(L('معارض الصور وميزة السيلفي متاحة على ','Photo galleries and the selfie finder are available on ')+`<a href="${esc(su)}#gallery" style="color:var(--coral);font-weight:700">${L('صفحة المعارض','the galleries page')}</a>`);return}
   db=await claude.use('db');
   if(!db){drawGalleries('سجّل دخولك لعرض معارض الصور.');return}
@@ -1224,7 +1246,8 @@ $('langBtn').addEventListener('click',()=>{try{localStorage.setItem('kalima-lang
   isAdmin=!!assets;
   document.body.classList.toggle('is-admin',isAdmin);
   if(isAdmin){$('adm').hidden=false;$('adm-who').textContent='من هنا ترفع صور الأعراس والمناسبات، وتعدّل نصوص الموقع والخدمات والباقات والأعمال والعملاء. أي تعديل تحفظه ينزل على الموقع على طول.'}
-  else $('adm-who').textContent='هذي الصفحة لصاحب الشركة وفريقه فقط.';
+  else{$('adm-who').textContent=window.KDB?'سجّل دخولك بحساب صاحب الشركة عشان تدير الموقع.':'هذي الصفحة لصاحب الشركة وفريقه فقط.';if(window.KDB)$('login').hidden=false}
+  if(isAdmin&&window.KDB)$('logout').hidden=false;
   db.doc('site/content').onSnapshot(s=>{
     if(s.exists){const d=s.data();SITE={...clone(DEF),...clone(d),text:{...T0,...(d.text||{})}};renderSite()}
     if(isAdmin&&!dirty){D=clone(SITE);drawEditors()}
