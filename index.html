@@ -1209,7 +1209,8 @@ $('langBtn').textContent=lang=='en'?'ع':'EN';
 $('langBtn').addEventListener('click',()=>{try{localStorage.setItem('kalima-lang',lang=='en'?'ar':'en')}catch(_){}location.reload()});
 /* ---------- boot ---------- */
 (async()=>{
-  if(!window.claude?.use){drawGalleries('المعارض تشتغل على الموقع المنشور.');return}
+  if(!window.claude?.use){const su=(SITE.text||{}).siteUrl||T0.siteUrl;if(/^#(g-|admin)/.test(location.hash)){location.replace(su+location.hash);return}
+    drawGalleries(L('معارض الصور وميزة السيلفي متاحة على ','Photo galleries and the selfie finder are available on ')+`<a href="${esc(su)}#gallery" style="color:var(--coral);font-weight:700">${L('صفحة المعارض','the galleries page')}</a>`);return}
   db=await claude.use('db');
   if(!db){drawGalleries('سجّل دخولك لعرض معارض الصور.');return}
   [assets,dl]=await Promise.all([claude.use('assets'),claude.use('downloads')]);
