@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع شركة كلمة</title>
+<meta name="claude:search" content="موقع عربي لشركة كلمة للدعاية والإعلان والإنتاج المرئي في البحرين، فيه الخدمات والأعمال والعملاء وطلب عرض سعر عبر واتساب. قسم خاص لمعارض الأعراس والمناسبات يلتقط فيه الزائر سيلفي فتظهر له صوره فقط، ولوحة تحكم لصاحب الشركة يرفع منها الصور ويعدّل محتوى الموقع. تصميم داكن وفاتح بتدرج الوردي والأحمر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ink:#111014;--pearl:#F4EFE6;--coral:#D93E55;--violet:#B02F8C;
+--bg:light-dark(#F4EFE6,#111014);--fg:light-dark(#111014,#F4EFE6);
+--card:light-dark(#fffaf2,#1b1a20);--line:light-dark(#e2dacb,#2c2a33);--mute:light-dark(#5b5660,#b9b3ab);
+--h:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.75 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.dark{background:var(--ink);color:var(--pearl);--card:#1b1a20;--line:#2c2a33;--mute:#b9b3ab}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.head .lead{max-width:48ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--h);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.c{background:var(--coral);color:#fff}
+.btn.o{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--pearl);border-bottom:1px solid #2c2a33}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+header .logo img{height:38px;width:auto}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font:500 15px var(--h);color:#d9d3ca}
+nav a[aria-current]{background:#26242c;color:#fff}
+nav a[aria-current]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-inline-start:8px;vertical-align:middle}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+header .btn{white-space:nowrap}@media(max-width:1340px) and (min-width:861px){body.is-admin header > .wrap > .btn{display:none}}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;gap:8px}nav{order:3;width:100%;margin:0}header .btn{margin-inline-start:auto}}
+
+/* views */
+main>section[data-view]{display:none}
+main>section[data-view].on{display:block}
+
+/* hero */
+.hero{background:var(--ink);color:var(--pearl);padding-block:clamp(40px,6vw,88px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .tag{font:600 16px var(--h);color:var(--coral);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.dots{display:inline-flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--coral)}.dots i+i{background:var(--violet)}
+.hero h1{margin-bottom:22px}
+.hero .lead{color:#cfc8be;margin-bottom:30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.bub{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center;margin-bottom:-2px}
+.bub svg{width:100%;height:100%;display:block}
+.bub .d{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;top:42%}
+.bub .d1{right:20%;background:var(--coral);animation:hop 2.8s ease-in-out infinite}
+.bub .d2{right:42%;background:var(--violet);animation:hop 2.8s .35s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-18%)}}
+.vf{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center;padding:7%;margin-bottom:28px}
+.vf img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.vf svg{position:absolute;inset:0;width:100%;height:100%}
+.rec2{position:absolute;top:10%;left:11%;display:flex;gap:6px;align-items:center;font:700 13px var(--h);color:#fff;background:#111014b3;padding:4px 10px;border-radius:999px;direction:ltr}
+.rec2 i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:bl 1.2s infinite}
+.hero .wrap.strip{display:flex;flex-wrap:wrap;gap:10px 28px;padding:22px 0 28px;margin-top:clamp(28px,4vw,56px);border-top:1px solid #2c2a33;color:#cfc8be;font:500 15px var(--h)}
+.strip b{color:var(--pearl);font-weight:700}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.vf{max-width:400px}}
+
+/* services */
+.sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sv article{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 0;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.sv .ic{width:52px;height:52px;border-radius:16px 16px 16px 0;display:grid;place-items:center;background:var(--ink);color:var(--pearl);margin-bottom:6px}
+:root[data-theme=dark] .sv .ic,.dark .sv .ic{background:#2a2832}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sv .ic{background:#2a2832}}
+.sv .ic svg{width:26px;height:26px}
+.sv article:nth-child(3n+1) .ic svg{color:var(--coral)}.sv article:nth-child(3n+2) .ic svg{color:#a493ff}
+.sv p{color:var(--mute);font-size:15.5px}
+.sv ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.sv li{font-size:13.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.sv .hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.sv .hot .ic{background:#fff;color:var(--coral)}.sv .hot .ic svg{color:var(--coral)!important}
+.sv .hot p,.sv .hot li{color:#fff;border-color:#ffffff66}
+
+/* gallery band */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gal figure{margin:0;border-radius:24px 24px 24px 0;overflow:hidden;background:#fff;position:relative;aspect-ratio:4/5}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:top}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#111014e6);color:#fff;font:600 15px var(--h)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* weddings */
+.wed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pk{display:grid;gap:14px}
+.pk article{border:1px solid var(--line);background:var(--card);border-radius:24px 24px 24px 0;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.pk .n{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--h);background:var(--violet);color:#fff}
+.pk article:nth-child(2) .n{background:var(--coral)}
+.pk article:nth-child(3) .n{background:var(--fg);color:var(--bg)}
+.pk p{color:var(--mute);font-size:15.5px}
+.inst{background:var(--violet);color:#fff;border-radius:32px 32px 32px 0;padding:clamp(26px,3.5vw,40px);display:grid;gap:14px}
+.inst h3{font-size:clamp(22px,2.4vw,30px);font-weight:800}
+.inst ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.inst li{display:flex;gap:12px;align-items:baseline}
+.inst li b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--violet);display:grid;place-items:center;font:800 15px var(--h)}
+.inst small{opacity:.85;font-size:14px}
+.inst .btn{background:#fff;color:var(--violet);justify-self:start}
+@media(max-width:860px){.wed{grid-template-columns:minmax(0,1fr)}}
+
+/* live */
+.live{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.screen{position:relative;border-radius:28px 28px 28px 0;overflow:hidden;background:#000;aspect-ratio:16/10}
+.screen img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.rec{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font:700 14px var(--h);padding:6px 12px;border-radius:999px}
+.rec i{width:9px;height:9px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:500 15px var(--h)}
+@media(max-width:860px){.live{grid-template-columns:minmax(0,1fr)}}
+
+/* work */
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px;scrollbar-width:none}
+.filters button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:500 15px var(--h);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.wk article{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 0;overflow:hidden;display:flex;flex-direction:column}
+.wk .im{aspect-ratio:16/10;background:#e9e3d8;overflow:hidden;display:grid;place-items:center}
+.wk .im img{width:100%;height:100%;object-fit:cover}
+.wk .ph{width:100%;height:100%;display:grid;place-items:center;font:800 clamp(26px,3vw,34px) var(--h);color:#fff;padding:20px;text-align:center}
+.wk .tx{padding:20px 22px 22px;display:grid;gap:8px}
+.wk .cat{font:600 13.5px var(--h);color:var(--coral)}
+.wk p{color:var(--mute);font-size:15px}
+
+/* clients */
+.cl{display:flex;flex-wrap:wrap;gap:10px}
+.cl span{padding:10px 16px;border-radius:14px 14px 14px 0;background:#1d1c22;border:1px solid #2c2a33;font:500 15px var(--h);color:#e9e3d8}
+.cl span:nth-child(7n+3){border-color:var(--coral)}.cl span:nth-child(7n+6){border-color:var(--violet)}
+.big{font:800 clamp(48px,7vw,88px)/1 var(--h);color:var(--coral)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{border-top:3px solid var(--fg);padding-top:16px;display:grid;gap:6px}
+.steps div:nth-child(2){border-color:var(--coral)}.steps div:nth-child(3){border-color:var(--violet)}
+.steps div::before{counter-increment:s;content:counter(s,arabic-indic);font:800 34px/1 var(--h);color:var(--mute)}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab .biglogo{width:min(100%,420px);justify-self:center}
+.vm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.vm article{padding:24px;border-radius:24px 24px 24px 0;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}
+.vm p,.vm li{color:var(--mute);font-size:15.5px}.vm ul{margin:0;padding-inline-start:18px}
+@media(max-width:860px){.ab,.vm{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.info{display:grid;gap:12px;align-content:start}
+.info a,.info div{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px 20px 20px 0;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.info svg{width:24px;height:24px;flex:none;color:var(--coral)}
+.info small{display:block;color:var(--mute);font-size:13.5px}
+.info b{font:600 16px var(--h);direction:ltr;unicode-bidi:isolate}
+form{background:var(--card);border:1px solid var(--line);border-radius:32px 32px 32px 0;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font:600 14.5px var(--h)}
+input,select,textarea{font:16px 'IBM Plex Sans Arabic',sans-serif;padding:12px 14px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+textarea{min-height:110px;resize:vertical}
+.out{grid-column:1/-1;display:none;gap:12px;padding:16px;border-radius:16px;background:var(--bg);border:1px dashed var(--line)}
+.out.on{display:grid}
+.out pre{margin:0;white-space:pre-wrap;font:15px/1.7 'IBM Plex Sans Arabic',sans-serif}
+.out .row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+.pg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 0;padding:24px;display:grid;gap:14px;position:sticky;top:90px}
+.pcard>label{font:600 14.5px var(--h)}
+.big2{justify-content:center;min-height:58px;font-size:17px;text-align:center}
+.note{color:var(--mute);font-size:14px}
+.phead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.phead h2{font-size:clamp(22px,2.6vw,32px)}
+.pbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:16px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--coral));transition:width .3s}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.pgrid figure{margin:0;position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line);cursor:zoom-in}
+.pgrid img{width:100%;height:100%;object-fit:cover}
+.pgrid .x{position:absolute;top:6px;left:6px;min-height:32px;padding:0 10px;border-radius:99px;border:0;background:#111014cc;color:#fff;font:600 13px var(--h);cursor:pointer}
+.pgrid .empty{grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
+.admin{margin-top:40px;padding:24px;border-radius:28px 28px 28px 0;border:2px dashed var(--violet);display:grid;gap:14px}
+.admin h2{font-size:24px}
+.arow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.arow label:not(.btn){flex:1 1 200px}
+dialog{border:0;border-radius:20px;padding:16px;max-width:min(94vw,1000px);background:var(--card);color:var(--fg)}
+dialog::backdrop{background:#000c}
+dialog img{max-height:72vh;width:auto;margin:0 auto 12px;border-radius:12px}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.pcard{position:static}}
+/* cta band */
+.cta-b{background:var(--coral);color:#fff}
+.cta-b .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.cta-b .btn{background:var(--ink);color:#fff}
+.cta-b p{opacity:.92;margin-top:8px}
+
+footer{background:var(--ink);color:#cfc8be;padding:40px max(5vw,16px) 28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer img{height:40px;width:auto}
+footer nav a{color:#cfc8be}
+footer .fine{width:100%;font-size:13.5px;border-top:1px solid #2c2a33;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px #0004}
+.wa svg{width:30px;height:30px;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== polish ===== */
+:root{--bg:light-dark(#FBF9FA,#0F0E12);--fg:light-dark(#141217,#F3EEF0);--card:light-dark(#FFFFFF,#19171D);--line:light-dark(#ECE6EA,#2A2730);--mute:light-dark(#625C66,#B5AEB5);--grad:linear-gradient(120deg,#B02F8C,#D93E55);--sh:0 1px 2px #14121708,0 16px 40px -24px #14121740}
+body{font-size:16px;line-height:1.9}
+h1,h2,h3{line-height:1.4;letter-spacing:0}
+h1{font-size:clamp(32px,4.3vw,54px);font-weight:700}
+h2{font-size:clamp(26px,2.9vw,40px);font-weight:700}
+h3{font-size:18px;font-weight:600}
+.lead{line-height:1.95}
+.dark{background:#0F0E12}
+header{background:#0F0E12f2;backdrop-filter:blur(10px)}
+.hero{background:radial-gradient(60% 70% at 12% 0%,#B02F8C2e,transparent 70%),radial-gradient(50% 60% at 95% 100%,#D93E5522,transparent 70%),#0F0E12}
+.tag .dots{display:none}
+.tag{font-weight:500;font-size:15px;letter-spacing:0}
+.tag::before{content:"";width:32px;height:2px;border-radius:2px;background:var(--grad)}
+.head h2{position:relative;padding-bottom:16px}
+.head h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:56px;height:3px;border-radius:3px;background:var(--grad)}
+.btn{font-weight:600;font-size:15.5px}
+.btn.c{background:var(--grad);box-shadow:0 10px 28px -10px #D93E55aa}
+.btn.o{border-width:1.5px}
+.sv article,.wk article,.pk article,.vm article,.pcard,.info a,.info div{border-radius:20px;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s}
+.sv article:hover,.wk article:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px #14121766}
+form,.inst,.admin{border-radius:24px}
+.screen,.gal figure{border-radius:20px}
+.sv article{padding:28px 26px}
+.sv .ic{background:var(--grad);border-radius:14px}
+.sv .ic svg{color:#fff!important}
+.sv .hot{background:var(--grad);border:0}
+.sv .hot .ic{background:#ffffff26}.sv .hot .ic svg{color:#fff!important}
+.sv li{background:light-dark(#F6F2F5,#221F27);border:0}
+.sv .hot li{background:#ffffff26}
+.wk .cat{color:#B02F8C}
+.inst{background:var(--grad)}
+.inst .btn{color:#B02F8C}
+.inst li b{color:#B02F8C}
+.pk .n{background:var(--grad)!important;color:#fff!important}
+.steps div{border:0;padding:24px;border-radius:20px;background:var(--card);box-shadow:var(--sh);border-top:3px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
+.steps div::before{font-size:28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-b{background:var(--grad)}
+.cta-b .btn{background:#0F0E12}
+.cl span{border-radius:999px;background:#1A181F;border-color:#2A2730!important;font-size:14px;padding:8px 16px}
+.more{margin:28px 0 14px;color:#B5AEB5;font:500 15px var(--h)}
+.lg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.lg figure{margin:0;background:#fff;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;padding:14px;transition:transform .25s}
+.lg figure:hover{transform:translateY(-3px)}
+.lg figure{position:relative;overflow:hidden}.lg img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
+@media(max-width:960px){.lg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.lg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lg figure{padding:8px;border-radius:12px}}
+.hero .wrap.trust{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:28px 0 36px;margin-top:clamp(32px,4vw,64px);border-top:1px solid #ffffff14}
+.tl{color:#B5AEB5;font:500 14.5px var(--h);white-space:nowrap}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .t{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}
+.mq figure{margin:0;width:112px;height:72px;flex:none;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center}
+.mq figure{position:relative;overflow:hidden}.mq img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain}
+@keyframes mq{to{transform:translateX(50%)}}
+@media(max-width:700px){.hero .wrap.trust{grid-template-columns:minmax(0,1fr);gap:14px}}
+footer{background:#0F0E12}
+@media(prefers-reduced-motion:reduce){.mq .t{animation:none}}
+
+/* ===== galleries + admin ===== */
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.evg a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);transition:transform .25s}
+.evg a:hover{transform:translateY(-4px)}
+.evg .cv{aspect-ratio:4/3;background:linear-gradient(135deg,#2a1830,#3a1a26);position:relative;display:grid;place-items:center;color:#fff}
+.evg .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evg .cv svg{width:44px;height:44px;opacity:.6}
+.evg .cv .cnt{position:absolute;bottom:10px;inset-inline-start:10px;background:#0F0E12cc;color:#fff;font:600 13px var(--h);padding:4px 10px;border-radius:99px}
+.evg .cv .hid{position:absolute;top:10px;inset-inline-start:10px;background:#D93E55;color:#fff;font:600 12px var(--h);padding:3px 10px;border-radius:99px}
+.evg .tx{padding:16px 18px;display:grid;gap:2px}
+.evg .tx small{color:var(--mute);font-size:14px}
+.evg .tx b{font:600 17px var(--h)}
+.evg .tx span{color:#B02F8C;font:600 14px var(--h);margin-top:6px}
+.empty2{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
+.seg{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:500 15px var(--h);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.back{display:inline-flex;align-items:center;gap:8px;color:#cfc8be;text-decoration:none;font:500 15px var(--h);margin-bottom:14px}
+.adm-link{display:none}
+.is-admin .adm-link{display:inline-block;color:#fff!important;border:1px dashed #B02F8C}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:24px;scrollbar-width:none}
+.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 15px var(--h);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-color:#D93E55}
+.pane{display:none}.pane.on{display:block}
+.ed{display:grid;gap:12px}
+.ed .it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+.ed .it .wide{grid-column:1/-1}
+.ed .ops{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ed .ops button,.mini{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;font:500 14px var(--h);cursor:pointer}
+.ed .ops .del{color:#D93E55;border-color:#D93E5566}
+.ed label{font:600 14px var(--h)}
+.ed .im{display:flex;gap:12px;align-items:center}
+.ed .im img{width:84px;height:64px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ed .chk{display:flex;gap:8px;align-items:center;min-height:48px}.ed .chk input{width:22px;min-height:22px}
+.savebar{position:sticky;bottom:12px;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px;padding:12px 16px;border-radius:18px;background:#0F0E12;color:#fff;box-shadow:0 12px 32px #0005}
+.savebar span{font-size:14px;color:#cfc8be}
+.gadm{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.glist{display:grid;gap:8px}
+.glist button{text-align:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:500 15px var(--h);cursor:pointer;display:grid;gap:2px}
+.glist button small{color:var(--mute);font-size:13px}
+.glist button[aria-pressed=true]{border-color:#D93E55;box-shadow:0 0 0 2px #D93E5533}
+.pgrid .cvb{position:absolute;bottom:6px;left:6px;min-height:30px;padding:0 10px;border-radius:99px;border:0;background:#ffffffe6;color:#111;font:600 12px var(--h);cursor:pointer}
+.pgrid .isc{outline:3px solid #D93E55;outline-offset:-3px}
+@media(max-width:860px){.gadm{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== v4 additions ===== */
+.lang{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #ffffff40;background:none;color:#fff;font:600 14px var(--h);cursor:pointer;flex:none}
+header .wrap .lang{margin-inline-start:0}
+@media(max-width:860px){.lang{margin-inline-start:auto}header .btn{margin-inline-start:0}}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.cal{display:grid;gap:8px}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;gap:8px}html[dir=ltr] .cal .ch{flex-direction:row-reverse}
+.cal .ch b{font:600 16px var(--h)}
+.cal .ch button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:18px;cursor:pointer}
+.cal .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{text-align:center;font:600 12.5px var(--h);color:var(--mute);padding:4px 0}
+.cal .d{aspect-ratio:1;min-height:36px;border-radius:10px;border:1px solid transparent;background:light-dark(#F6F2F5,#221F27);color:inherit;font:500 14px var(--h);cursor:pointer}
+.cal .d:disabled{opacity:.35;cursor:default}
+.cal .d.b{background:#D93E55;color:#fff}
+.cal .d.sel{border-color:#B02F8C;box-shadow:0 0 0 2px #B02F8C55}
+.cal .d.today{font-weight:800;text-decoration:underline}
+.calres{font:600 16px var(--h);min-height:26px}
+.calres.ok{color:#1f9d55}.calres.no{color:#D93E55}
+.calcpk{display:grid;gap:8px}
+.calcpk label{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font:500 15px var(--h);cursor:pointer}
+.calcpk input{width:20px;min-height:20px}
+.calcout{display:grid;gap:6px;padding:14px;border-radius:14px;background:light-dark(#F6F2F5,#221F27)}
+.calcout div{display:flex;justify-content:space-between;gap:10px}
+.calcout b{font:700 18px var(--h)}
+.calcout .cbig b{font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk .pr{grid-column:2;font:600 14px var(--h);color:#D93E55}
+.pgrid .no{position:absolute;bottom:6px;right:6px;background:#0F0E12b3;color:#fff;font:600 12px var(--h);padding:2px 8px;border-radius:99px}
+.pgrid .hrt{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffffe6;color:#888;display:grid;place-items:center;cursor:pointer}
+.pgrid .hrt svg{width:18px;height:18px}
+.pgrid .hrt[aria-pressed=true]{background:#D93E55;color:#fff}
+#pickbar{position:sticky}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qrbox .qr{width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;flex:none}
+.qrbox .qr svg{width:100%;height:100%}
+.leads{display:grid;gap:12px}
+.lead-it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:6px;box-shadow:var(--sh)}
+.lead-it .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.lead-it b{font:600 17px var(--h)}
+.lead-it .meta{color:var(--mute);font-size:14px}
+.lead-it .st{font:600 12px var(--h);padding:3px 10px;border-radius:99px;background:#D93E55;color:#fff}
+.lead-it .st.done{background:#1f9d55}
+.lead-it .ops{display:flex;gap:8px;flex-wrap:wrap}
+html[dir=ltr] .hero .tag::before{order:-1}
+html[dir=ltr] body{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B02F8C"/><stop offset="1" stop-color="#D93E55"/></linearGradient></defs></svg>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="كلمة، الرئيسية"><img src="img/logo-word.png" alt="كلمة للإنتاج الفني والمرئي"></a>
+  <nav id="nav" aria-label="القائمة">
+    <a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="#weddings">الأعراس</a><a href="#gallery">معرض الصور</a><a href="#work">أعمالنا</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a><a href="#admin" class="adm-link">لوحة التحكم</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" aria-label="English / عربي">EN</button>
+  <a class="btn c" href="#contact">اطلب عرض سعر</a>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="hero band" style="padding-bottom:0">
+    <div class="wrap">
+      <div>
+        <div class="tag" data-k="tagline">بالكلمة نصنع أثر</div>
+        <h1 data-k="heroTitle">دعاية وإعلان وإنتاج مرئي، من الفكرة لين آخر لقطة</h1>
+        <p class="lead" data-k="heroLead">كلمة شركة بحرينية للإنتاج الفني والإعلامي. نصوّر، نبث مباشر، ننظّم فعالياتك وعرسك، وندير حساباتك ونصمّم هويتك وموقعك، كل هذا تحت سقف واحد.</p>
+        <div class="cta">
+          <a class="btn c" href="#contact">اطلب عرض سعر</a>
+          <a class="btn o" href="#gallery">دوّر على صورك</a>
+        </div>
+      </div>
+      <div class="vf" aria-hidden="true"><img data-img="heroImg" src="img/svc-video.jpg" alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 22V8a6 6 0 0 1 6-6h18M74 2h18a6 6 0 0 1 6 6v14M98 78v14a6 6 0 0 1-6 6H74M26 98H8a6 6 0 0 1-6-6V78" fill="none" stroke="url(#g)" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg><span class="rec2"><i></i>REC</span></div>
+    </div>
+    <div class="wrap trust"><span class="tl">جهات وثقت في كلمة</span><div class="mq"><div class="t" id="mq"></div></div></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h2>كل اللي تحتاجه علامتك عندنا</h2><p class="lead">من إدارة السوشال ميديا إلى البث المباشر وتنظيم المؤتمرات. اختر الخدمة أو خلّنا نبني لك باقة متكاملة.</p></div>
+      <div class="sv" id="svHome"></div>
+      <p style="margin-top:24px"><a class="btn o" href="#services">كل الخدمات بالتفصيل</a></p>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <div class="head"><h2>أحدث معارض الأعراس</h2><p class="lead">صوّرت معنا أو كنت معزوم؟ افتح العرس وصوّر سيلفي، ويطلع لك كل صورك.</p></div>
+      <div class="evg" id="homeWed"></div>
+      <p style="margin-top:24px"><a class="btn c" href="#weddings">كل الأعراس</a></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap live">
+      <div class="screen"><img src="img/w-tarawih.jpg" alt="بث صلاة التراويح والقيام"><span class="rec"><i></i>مباشر</span></div>
+      <div>
+        <h2>البث المباشر لأي مناسبة</h2>
+        <p class="lead" style="margin-top:14px">نوصل مناسبتك للي ما قدر يحضر. بث احترافي بأكثر من كاميرا للأعراس والحفلات والمؤتمرات والفعاليات الدينية، على يوتيوب وانستقرام وأي منصة تختارها.</p>
+        <div class="chips"><span>أعراس وملكات</span><span>مؤتمرات</span><span>صلوات ومحاضرات</span><span>حفلات تخرج</span><span>فعاليات حكومية</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <div class="head"><h2>شغلنا يتكلم عنا</h2><p class="lead">لقطات من مشاريع التصوير والإنتاج والتصميم اللي نفذها فريق كلمة.</p></div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h2>شركاء النجاح</h2><p class="lead">وزارات وهيئات وبنوك وشركات ومؤسسات في البحرين والخليج اشتغلنا معها.</p></div>
+      <div class="lg" id="lg"></div>
+      <p class="more" style="color:var(--mute)">ومن الجهات اللي خدمناها أيضًا</p>
+      <div class="cl" id="cl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section data-view="services">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap" style="display:block">
+    <div class="tag">خدماتنا</div>
+    <h1 data-k="svcTitle">كل خدمات الدعاية والإنتاج، فريق واحد</h1>
+    <p class="lead" style="margin-top:16px" data-k="svcLead">نغطي كل مراحل الدعاية والإعلان والإنتاج. تقدر تطلب خدمة وحدة أو باقة متكاملة لمشروعك أو فعاليتك.</p>
+  </div></div>
+  <div class="band"><div class="wrap"><div class="sv" id="svAll"></div></div></div>
+  <div class="band dark"><div class="wrap">
+    <div class="head"><h2>من خدماتنا على أرض الواقع</h2></div>
+    <div class="gal" id="gal2"></div>
+  </div></div>
+</section>
+
+<!-- WEDDINGS -->
+<section data-view="weddings">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
+    <div>
+      <div class="tag">تصوير الأعراس</div>
+      <h1 data-k="wedTitle">عرسك يستاهل يتوثّق صح</h1>
+      <p class="lead" style="margin-top:16px" data-k="wedLead">تصوير فوتو وفيديو، بث مباشر للأهل والأحباب، وتنظيم كامل لليلة. وبعد العرس، كل معزوم يقدر يطلّع صوره بسيلفي من معرض العرس.</p>
+      <div class="cta" style="margin-top:28px"><a class="btn c" href="#contact" data-svc="تغطية وتنظيم الأعراس">احجز موعدك</a><a class="btn o" href="#wed-list">دوّر على صورك</a></div>
+    </div>
+    <div class="vf" aria-hidden="true" style="max-width:440px"><img data-img="wedImg" src="img/svc-photo.jpg" alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 22V8a6 6 0 0 1 6-6h18M74 2h18a6 6 0 0 1 6 6v14M98 78v14a6 6 0 0 1-6 6H74M26 98H8a6 6 0 0 1-6-6V78" fill="none" stroke="url(#g)" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg><span class="rec2"><i></i>REC</span></div>
+  </div></div>
+  <div class="band" id="wed-list"><div class="wrap">
+    <div class="head"><h2>معرض الأعراس</h2><p class="lead">اختر العرس اللي حضرته، صوّر سيلفي أو ارفع صورتك، ويطلع لك كل الصور اللي أنت فيها.</p></div>
+    <div class="evg" id="wedGrid"></div>
+  </div></div>
+  <div class="band" id="book" style="padding-top:0"><div class="wrap bk">
+    <div class="pcard" style="position:static">
+      <h3>شيك على تاريخ عرسك</h3>
+      <p class="note">اختر اليوم من التقويم. الأيام المعلّمة بالأحمر محجوزة.</p>
+      <div class="cal" id="calPub"></div>
+      <p id="calRes" class="calres" aria-live="polite"></p>
+      <a class="btn c" id="calBook" href="#" hidden>احجز هالتاريخ على الواتساب</a>
+    </div>
+    <div class="pcard" style="position:static" id="calcCard" hidden>
+      <h3>حاسبة التقسيط</h3>
+      <p class="note">اختر الخدمات اللي تبيها وعدد الدفعات.</p>
+      <div id="calcPk" class="calcpk"></div>
+      <label>عدد الدفعات<select id="calcN"></select></label>
+      <div class="calcout" id="calcOut"></div>
+      <p class="note">الأرقام تقريبية، والسعر النهائي حسب تفاصيل الليلة.</p>
+    </div>
+  </div></div>
+  <div class="band dark"><div class="wrap wed">
+    <div>
+      <h2 style="margin-bottom:24px">وش نقدّم في ليلتك</h2>
+      <div class="pk" id="pk"></div>
+    </div>
+    <aside class="inst">
+      <h3 data-k="instTitle">التقسيط متاح لباقات الأعراس</h3>
+      <p data-k="instLead">نعرف إن مصاريف العرس كثيرة، عشان كذا تقدر تدفع قيمة الباقة على دفعات.</p>
+      <ol>
+        <li><b>١</b><span>تختار الباقة والخدمات اللي تبيها</span></li>
+        <li><b>٢</b><span>نتفق على عدد الدفعات ومواعيدها</span></li>
+        <li><b>٣</b><span>تثبّت الحجز بالدفعة الأولى، والباقي على راحتك</span></li>
+      </ol>
+      <small data-k="instNote">تفاصيل الدفعات حسب الباقة وتاريخ العرس، تواصل معنا ونعطيك العرض كامل.</small>
+      <a class="btn" href="#contact" data-svc="تغطية وتنظيم الأعراس">اسأل عن التقسيط</a>
+    </aside>
+  </div></div>
+</section>
+
+<!-- GALLERY LIST -->
+<section data-view="gallery">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap" style="display:block">
+    <div class="tag">معرض الصور</div>
+    <h1>صوّر سيلفي، وتطلع لك صورك</h1>
+    <p class="lead" style="margin-top:16px">أعراس ومؤتمرات وفعاليات واحتفالات صوّرناها. افتح المناسبة اللي حضرتها، والتقط سيلفي، ونطلع لك صورك بس من بين مئات الصور.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="seg" id="gseg"><button type="button" data-t="all" aria-pressed="true">الكل</button><button type="button" data-t="wedding" aria-pressed="false">أعراس</button><button type="button" data-t="event" aria-pressed="false">مؤتمرات وفعاليات</button></div>
+    <div class="evg" id="allGrid"></div>
+  </div></div>
+</section>
+
+<!-- ONE GALLERY -->
+<section data-view="g">
+  <div class="band hero" style="padding-bottom:clamp(32px,4vw,56px)"><div class="wrap" style="display:block">
+    <a class="back" id="gback" href="#gallery">→ كل المعارض</a>
+    <div class="tag" id="g-type">معرض</div>
+    <h1 id="g-name">المعرض</h1>
+    <p class="lead" id="g-date" style="margin-top:8px"></p>
+    <a class="btn c" id="g-live" href="#" hidden style="margin-top:16px">شاهد البث المباشر</a>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="pg">
+      <div class="pcard">
+        <div id="g-lock" hidden style="display:grid;gap:12px">
+          <h3>المعرض خاص</h3>
+          <p class="note">اكتب الرمز اللي عطاك إياه المعرس أو فريق كلمة.</p>
+          <input id="g-code" autocomplete="off" aria-label="رمز المعرض">
+          <button class="btn c" type="button" id="g-unlock">افتح المعرض</button>
+          <p class="note" id="g-lockst" aria-live="polite"></p>
+        </div>
+        <div id="g-tools" style="display:grid;gap:14px">
+        <h3>طلّع صورك</h3>
+        <label class="btn c big2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر سيلفي<input id="ph-selfie" type="file" accept="image/*" capture="user" hidden></label>
+        <label class="btn o big2">أو ارفع صورة لك<input id="ph-upself" type="file" accept="image/*" hidden></label>
+        <button class="btn o" type="button" id="ph-all">اعرض كل الصور</button>
+        <p class="note">صورتك ما تنرفع ولا تنحفظ. المطابقة تصير على جهازك أنت، وتنمسح أول ما تطلع النتيجة.</p>
+        <p class="note">اضغط القلب على الصور اللي تعجبك، وأرسل اختياراتك لنا للطباعة أو الألبوم.</p>
+        </div>
+      </div>
+      <div class="pres">
+        <div class="phead"><h2 id="ph-title">كل الصور</h2><span id="ph-status" class="note" aria-live="polite"></span></div>
+        <div class="pgrid" id="ph-grid"></div>
+        <div class="savebar" id="pickbar" hidden><span id="pick-st"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" type="button" id="pick-clr" style="color:#fff">مسح الاختيارات</button><a class="btn c" id="pick-send" href="#">أرسل اختياراتي لكلمة</a></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- WORK -->
+<section data-view="work">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap" style="display:block">
+    <div class="tag">أعمالنا</div>
+    <h1 data-k="workTitle">برامج وبودكاست وفعاليات وبث</h1>
+    <p class="lead" style="margin-top:16px" data-k="workLead">نماذج من المشاريع والبرامج اللي أنتجها فريق كلمة أو أعدّ لها، لجهات حكومية ومؤسسات ومنصات محتوى.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="filters" id="flt" role="group" aria-label="تصفية الأعمال"></div>
+    <div class="wk" id="wk"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap ab">
+    <div>
+      <div class="tag">من نحن</div>
+      <h1>كلمة للإنتاج الفني والإعلامي</h1>
+      <p class="lead" style="margin-top:16px" data-k="aboutLead">شركة بحرينية مقرها الحد، سجل تجاري رقم 171268-1. بدأنا بمنصة كلمة للمحتوى والبودكاست، وكبرنا لشركة إنتاج ودعاية وإعلان تخدم الوزارات والهيئات والشركات والأفراد، وندعم صنّاع المحتوى الشباب.</p>
+    </div>
+    <img class="biglogo" src="img/logo-kalima.png" alt="شعار كلمة للإنتاج الفني والمرئي">
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="vm">
+      <article><h3>رؤيتنا</h3><p data-k="vision">نكون الخيار الأول في تقديم خدمات إعلامية متميزة، مع دعم الشباب وصنّاع المحتوى.</p></article>
+      <article><h3>رسالتنا</h3><p data-k="mission">نكون روّاد في الخدمات الإعلامية، نلبّي احتياجات عملائنا بأسعار منافسة.</p></article>
+      <article><h3>كيف نشتغل</h3><p data-k="how">نسمع منك، نقترح خطة وسعر واضح، ننتج بفريق ومعدات احترافية، ونسلّمك المواد بالمقاسات اللي تحتاجها ونتابع معك.</p></article>
+    </div>
+  </div></div>
+  <div class="band dark"><div class="wrap">
+    <div class="head"><h2>شركاء النجاح</h2><p class="lead">جهات حكومية وخاصة وثقت في كلمة.</p></div>
+    <div class="lg" id="lg2"></div>
+    <p class="more">ومن الجهات اللي خدمناها أيضًا</p>
+    <div class="cl" id="cl2"></div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact">
+  <div class="band hero" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap" style="display:block">
+    <div class="tag">تواصل معنا</div>
+    <h1>خبرنا عن مشروعك</h1>
+    <p class="lead" style="margin-top:16px">عبّ النموذج ويوصلنا طلبك على الواتساب جاهز، أو كلمنا مباشرة.</p>
+  </div></div>
+  <div class="band"><div class="wrap ct">
+    <div class="info">
+      <a data-wa href="https://wa.me/97335489798"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span><small>واتساب مباشر واتصال</small><b data-k="phone">+973 3548 9798</b></span></a>
+      <a id="mailA" href="mailto:info@khalmapro.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><small>البريد الإلكتروني</small><b data-k="email">info@khalmapro.com</b></span></a>
+      <a id="igA" href="https://instagram.com/kalmah.pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>انستقرام</small><b data-k="instagram">kalmah.pro</b></span></a>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>العنوان</small><b style="direction:rtl" data-k="address">البحرين، الحد</b></span></div>
+    </div>
+    <form id="qf" novalidate>
+      <h2 class="full" style="font-size:clamp(24px,2.6vw,32px)">اطلب عرض سعر</h2>
+      <label>الاسم<input id="f-name" required autocomplete="name"></label>
+      <label>رقم الجوال<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+      <label>الخدمة المطلوبة<select id="f-svc"></select></label>
+      <label>تاريخ المناسبة أو التسليم<input id="f-date" type="date"></label>
+      <label class="full">تفاصيل الطلب<textarea id="f-msg" placeholder="مثال: تغطية عرس يوم الخميس، تصوير فوتو وفيديو مع بث مباشر، وودنا نقسّط المبلغ"></textarea></label>
+      <div class="full"><button class="btn c" type="submit">جهّز الرسالة</button></div>
+      <div class="out" id="out" aria-live="polite">
+        <pre id="msg"></pre>
+        <div class="row"><a class="btn c" id="waLink" href="#">أرسل عبر واتساب</a><button class="btn o" type="button" id="copy">نسخ الرسالة</button></div>
+      </div>
+    </form>
+  </div></div>
+</section>
+
+<!-- ADMIN -->
+<section data-view="admin">
+  <div class="band hero" style="padding-bottom:clamp(32px,4vw,56px)"><div class="wrap" style="display:block">
+    <div class="tag">لوحة التحكم</div>
+    <h1>إدارة موقع كلمة</h1>
+    <p class="lead" style="margin-top:12px" id="adm-who">هذي الصفحة لصاحب الشركة وفريقه فقط.</p>
+  </div></div>
+  <div class="band" id="adm" hidden><div class="wrap">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" data-p="p-gal" aria-selected="true">المعارض والصور</button>
+      <button type="button" role="tab" data-p="p-txt" aria-selected="false">نصوص الموقع والتواصل</button>
+      <button type="button" role="tab" data-p="p-svc" aria-selected="false">الخدمات</button>
+      <button type="button" role="tab" data-p="p-pk" aria-selected="false">باقات الأعراس</button>
+      <button type="button" role="tab" data-p="p-wk" aria-selected="false">الأعمال</button>
+      <button type="button" role="tab" data-p="p-cl" aria-selected="false">العملاء</button>
+      <button type="button" role="tab" data-p="p-leads" aria-selected="false">الطلبات <span id="leadsN"></span></button>
+      <button type="button" role="tab" data-p="p-book" aria-selected="false">الحجوزات</button>
+    </div>
+
+    <div class="pane on" id="p-gal">
+      <div class="gadm">
+        <div>
+          <div class="pcard" style="position:static;margin-bottom:16px">
+            <h3>معرض جديد</h3>
+            <label>النوع<select id="ng-type"><option value="wedding">عرس</option><option value="event">مؤتمر أو فعالية أو احتفال</option></select></label>
+            <label>الاسم<input id="ng-name" placeholder="مثال: عرس محمد وسارة"></label>
+            <label>التاريخ<input id="ng-date" type="date"></label>
+            <button class="btn c" type="button" id="ng-add">أضف المعرض</button>
+          </div>
+          <div class="glist" id="glist"></div>
+        </div>
+        <div id="gedit">
+          <p class="empty2">اختر معرض من القائمة أو أضف معرض جديد.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-txt"><div class="ed" id="ed-txt"></div></div>
+    <div class="pane" id="p-svc"><div class="ed" id="ed-svc"></div></div>
+    <div class="pane" id="p-pk"><div class="ed" id="ed-pk"></div></div>
+    <div class="pane" id="p-wk"><div class="ed" id="ed-wk"></div></div>
+    <div class="pane" id="p-cl"><div class="ed" id="ed-cl"></div><h3 style="margin:24px 0 10px">جهات بالاسم فقط (كل جهة في سطر)</h3><textarea id="ed-names" style="min-height:180px"></textarea></div>
+    <div class="pane" id="p-leads"><p class="note" style="margin-bottom:14px">كل طلب عرض سعر يرسله زائر من الموقع ينحفظ هنا، غير رسالة الواتساب.</p><div class="leads" id="leads"><p class="empty2">ما فيه طلبات للحين.</p></div></div>
+    <div class="pane" id="p-book"><p class="note" style="margin-bottom:14px">اضغط على اليوم عشان تعلّمه محجوز أو تفكّه، وبعدين اضغط "احفظ وانشر" تحت.</p><div class="pcard" style="position:static;max-width:520px"><div class="cal" id="calAdm"></div></div><p class="note" id="bookN" style="margin-top:12px"></p></div>
+
+    <div class="savebar" id="savebar" hidden><span id="save-st">عندك تغييرات ما انحفظت</span><div style="display:flex;gap:8px"><button class="btn o" type="button" id="undo" style="color:#fff">تراجع</button><button class="btn c" type="button" id="save">احفظ وانشر</button></div></div>
+  </div></div>
+</section>
+<dialog id="lb"><img id="lb-img" alt=""><div class="row"><button class="btn c" type="button" id="lb-dl">احفظ الصورة</button><button class="btn o" type="button" id="lb-x">إغلاق</button></div><p class="note" id="lb-tip">على الجوال: اضغط مطوّلًا على الصورة لحفظها.</p></dialog>
+</main>
+
+<div class="band cta-b"><div class="wrap">
+  <div><h2>جاهز نبدأ؟</h2><p>كلمنا اليوم ونرسل لك عرض السعر خلال وقت قصير.</p></div>
+  <a class="btn" href="#contact">اطلب عرض سعر</a>
+</div></div>
+
+<footer><div class="wrap">
+  <img src="img/logo-kalima.png" alt="كلمة" style="height:96px">
+  <nav aria-label="روابط سريعة" id="fnav"></nav>
+  <div class="fine"><span>© كلمة للإنتاج الفني والإعلامي، البحرين. سجل تجاري 171268-1</span><span>بالكلمة نصنع أثر</span></div>
+</div></footer>
+
+<a class="wa" data-wa href="https://wa.me/97335489798" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ar';try{lang=localStorage.getItem('kalima-lang')=='en'?'en':'ar'}catch(_){}
+const L=(a,e)=>lang=='en'?e:a;
+const EN={"١":"1","٢":"2","٣":"3","٤":"4","الرئيسية":"Home","خدماتنا":"Services","الأعراس":"Weddings","معرض الصور":"Photo galleries","أعمالنا":"Our work","من نحن":"About","تواصل معنا":"Contact","اطلب عرض سعر":"Get a quote","بالكلمة نصنع أثر":"With words, we make an impact","دعاية وإعلان وإنتاج مرئي، من الفكرة لين آخر لقطة":"Advertising and visual production, from the idea to the final shot","كلمة شركة بحرينية للإنتاج الفني والإعلامي. نصوّر، نبث مباشر، ننظّم فعالياتك وعرسك، وندير حساباتك ونصمّم هويتك وموقعك، كل هذا تحت سقف واحد.":"Kalima is a Bahraini media and production company. We film, live stream, organize your events and weddings, manage your social accounts and design your identity and website, all under one roof.","دوّر على صورك":"Find your photos","جهات وثقت في كلمة":"Trusted by","كل اللي تحتاجه علامتك عندنا":"Everything your brand needs","من إدارة السوشال ميديا إلى البث المباشر وتنظيم المؤتمرات. اختر الخدمة أو خلّنا نبني لك باقة متكاملة.":"From social media management to live streaming and conferences. Pick a service, or let us build you a complete package.","إدارة السوشال ميديا":"Social media management","خطة محتوى شهرية، تصميم ونشر، ردود وتقارير أداء لحساباتك.":"Monthly content plans, design and posting, replies and performance reports for your accounts.","انستقرام":"Instagram","تيك توك":"TikTok","إكس":"X","سناب":"Snapchat","التصوير والإنتاج المرئي":"Video production","إعلانات وبرامج وبودكاست وأفلام تعريفية من الفكرة للتسليم.":"Commercials, shows, podcasts and corporate films from concept to delivery.","إعلانات":"Ads","بودكاست":"Podcasts","أفلام تعريفية":"Corporate films","البث المباشر":"Live streaming","بث متعدد الكاميرات للفعاليات والأعراس والمناسبات والصلوات.":"Multi-camera streaming for events, weddings, celebrations and prayers.","يوتيوب":"YouTube","شاشات":"Screens","تغطية وتنظيم الأعراس":"Wedding coverage and planning","تصوير وبث وتنظيم كامل لليلة العرس، مع إمكانية التقسيط ومعرض سيلفي للمعازيم.":"Photography, streaming and full planning for your wedding night, with installments and a selfie gallery for guests.","فوتو وفيديو":"Photo and video","بث":"Streaming","تقسيط":"Installments","المؤتمرات والفعاليات":"Conferences and events","تنظيم وتسويق المؤتمرات والمعارض والفعاليات من التخطيط للتنفيذ.":"Organizing and marketing conferences, exhibitions and events from planning to execution.","تنظيم":"Organizing","تسويق فعاليات":"Event marketing","تغطية":"Coverage","التصميم الجرافيكي والهويات":"Graphic design and branding","هويات بصرية، تصاميم سوشال، مطبوعات وبروفايلات شركات.":"Visual identities, social media designs, print and company profiles.","هوية":"Identity","مطبوعات":"Print","سوشال":"Social","كل الخدمات بالتفصيل":"All services in detail","أحدث معارض الأعراس":"Latest wedding galleries","صوّرت معنا أو كنت معزوم؟ افتح العرس وصوّر سيلفي، ويطلع لك كل صورك.":"Were you a guest? Open the wedding, take a selfie, and see all your photos.","المعارض تشتغل على الموقع المنشور.":"Galleries work on the live site.","كل الأعراس":"All weddings","مباشر":"LIVE","البث المباشر لأي مناسبة":"Live streaming for any occasion","نوصل مناسبتك للي ما قدر يحضر. بث احترافي بأكثر من كاميرا للأعراس والحفلات والمؤتمرات والفعاليات الدينية، على يوتيوب وانستقرام وأي منصة تختارها.":"We bring your occasion to those who could not attend. Professional multi-camera streaming for weddings, parties, conferences and religious events on YouTube, Instagram or any platform.","أعراس وملكات":"Weddings and engagements","مؤتمرات":"Conferences","صلوات ومحاضرات":"Prayers and lectures","حفلات تخرج":"Graduations","فعاليات حكومية":"Government events","شغلنا يتكلم عنا":"Our work speaks for us","لقطات من مشاريع التصوير والإنتاج والتصميم اللي نفذها فريق كلمة.":"Snapshots from photography, production and design projects by the Kalima team.","إنتاج البرامج والمقابلات":"Shows and interviews","التصوير الفوتوغرافي":"Photography","إدارة الحسابات":"Account management","التصميم الجرافيكي":"Graphic design","شركاء النجاح":"Our clients","وزارات وهيئات وبنوك وشركات ومؤسسات في البحرين والخليج اشتغلنا معها.":"Ministries, authorities, banks, companies and institutions in Bahrain and the Gulf we have worked with.","ومن الجهات اللي خدمناها أيضًا":"We have also worked with","وزارة الإعلام":"Ministry of Information Affairs","وزارة الخارجية":"Ministry of Foreign Affairs","وزارة الصناعة والتجارة":"Ministry of Industry and Commerce","وزارة الأشغال":"Ministry of Works","وزارة شؤون الشباب":"Ministry of Youth Affairs","مجلس الشورى":"Shura Council","المجلس الأعلى للمرأة":"Supreme Council for Women","هيئة البحرين للسياحة والمعارض":"Bahrain Tourism and Exhibitions Authority","هيئة البحرين للثقافة والآثار":"Bahrain Authority for Culture and Antiquities","هيئة تنظيم الاتصالات":"Telecommunications Regulatory Authority","معهد البحرين للتنمية السياسية":"Bahrain Institute for Political Development","المحافظة الجنوبية":"Southern Governorate","بورصة البحرين":"Bahrain Bourse","بنك البحرين الوطني":"National Bank of Bahrain","بيون":"Beyon","أركبيتا":"Arcapita","كريدي ماكس":"CrediMax","إيزي باي":"EazyPay","جاهز":"Jahez","كيتا":"Keeta","أسري":"ASRY","روابي القابضة":"Rawabi Holding","سنوايت":"Snowhite","مجوهرات آسيا":"Asia Jewellers","مراسي جاليريا":"Marassi Galleria","سوق البراحة":"Souq Al Baraha","الاتحاد البحريني للرياضات البارالمبية":"Bahrain Paralympic Committee","كل خدمات الدعاية والإنتاج، فريق واحد":"Every advertising and production service, one team","نغطي كل مراحل الدعاية والإعلان والإنتاج. تقدر تطلب خدمة وحدة أو باقة متكاملة لمشروعك أو فعاليتك.":"We cover every stage of advertising and production. Order a single service or a complete package for your project or event.","التسويق الرقمي والإعلانات":"Digital marketing and ads","حملات إعلانية ممولة واستهداف دقيق يوصلك لعميلك الصح.":"Paid campaigns with precise targeting to reach the right customers.","حملات ممولة":"Paid campaigns","مؤثرين":"Influencers","تقارير":"Reports","تصوير منتجات وفعاليات وبورتريه وأزياء بجودة احترافية.":"Product, event, portrait and fashion photography at a professional standard.","منتجات":"Products","فعاليات":"Events","أزياء":"Fashion","المونتاج":"Video editing","مونتاج احترافي، تلوين، ومؤثرات وريلز جاهزة للنشر.":"Professional editing, color grading, effects and ready-to-post reels.","ريلز":"Reels","تلوين":"Color grading","ترجمة":"Subtitles","الموشن جرافيك والأنيميشن":"Motion graphics and animation","فيديوهات شرح وإعلانات متحركة وشعارات متحركة.":"Explainer videos, animated ads and logo animations.","شرح":"Explainers","شعارات":"Logos","التسجيل والتعليق الصوتي":"Recording and voice-over","استوديو تسجيل وتعليق صوتي للإعلانات والبرامج والبودكاست.":"Recording studio and voice-over for ads, shows and podcasts.","تعليق صوتي":"Voice-over","كتابة المحتوى":"Copywriting","نصوص إعلانية وسكربتات وكابشنات بلغة تشبه جمهورك.":"Ad copy, scripts and captions in your audience's voice.","سكربتات":"Scripts","كابشن":"Captions","تصميم المواقع والأنظمة الإلكترونية":"Websites and e-systems","مواقع شركات ومتاجر وأنظمة إلكترونية مخصصة لعملك.":"Company websites, online stores and custom e-systems for your business.","مواقع":"Websites","متاجر":"Stores","أنظمة":"Systems","من خدماتنا على أرض الواقع":"Our services in action","التسجيل الصوتي":"Voice recording","فعالية ليالي الفاتح":"Al Fateh Nights event","تصوير الأعراس":"Wedding photography","عرسك يستاهل يتوثّق صح":"Your wedding deserves to be captured right","تصوير فوتو وفيديو، بث مباشر للأهل والأحباب، وتنظيم كامل لليلة. وبعد العرس، كل معزوم يقدر يطلّع صوره بسيلفي من معرض العرس.":"Photo and video, live streaming for family and friends, and full planning for the night. After the wedding, every guest can find their photos with a selfie in the wedding gallery.","احجز موعدك":"Book your date","معرض الأعراس":"Wedding galleries","اختر العرس اللي حضرته، صوّر سيلفي أو ارفع صورتك، ويطلع لك كل الصور اللي أنت فيها.":"Choose the wedding you attended, take a selfie or upload your photo, and see every photo you appear in.","شيك على تاريخ عرسك":"Check your wedding date","اختر اليوم من التقويم. الأيام المعلّمة بالأحمر محجوزة.":"Pick a day on the calendar. Days marked in red are booked.","احجز هالتاريخ على الواتساب":"Book this date on WhatsApp","حاسبة التقسيط":"Installment calculator","اختر الخدمات اللي تبيها وعدد الدفعات.":"Choose the services you want and the number of payments.","عدد الدفعات":"Number of payments","الأرقام تقريبية، والسعر النهائي حسب تفاصيل الليلة.":"Figures are approximate; the final price depends on the details of the night.","وش نقدّم في ليلتك":"What we offer for your night","تغطية الملكة والعرس والزفة، بورتريهات للمعرس والعائلة، وألبوم مختار جاهز للطباعة والانستقرام.":"Coverage of the engagement, wedding and zaffa, portraits of the groom and family, and a curated album ready for print and Instagram.","الفيديو والمونتاج":"Video and editing","فيلم العرس كامل، فيديو هايلايت قصير، وريلز جاهزة للنشر خلال أيام.":"The full wedding film, a short highlight video and reels ready to post within days.","بث للأهل والأحباب داخل وخارج البحرين، بجودة عالية وأكثر من زاوية تصوير.":"Streaming for family and friends in and outside Bahrain, in high quality from multiple angles.","معرض سيلفي للمعازيم":"Selfie gallery for guests","نرفع صور العرس في معرض خاص، وكل معزوم يطلّع صوره بسيلفي من جواله.":"We upload the wedding photos to a private gallery, and every guest finds their photos with a selfie from their phone.","التنظيم والتنسيق":"Planning and coordination","جدول الليلة، الكوشة والإضاءة والصوت، والتنسيق مع القاعة والموردين لين آخر ضيف.":"The night's schedule, stage, lighting and sound, and coordination with the venue and suppliers until the last guest leaves.","التقسيط متاح لباقات الأعراس":"Installments available for wedding packages","نعرف إن مصاريف العرس كثيرة، عشان كذا تقدر تدفع قيمة الباقة على دفعات.":"We know weddings are expensive, so you can pay for your package in installments.","تختار الباقة والخدمات اللي تبيها":"Choose your package and services","نتفق على عدد الدفعات ومواعيدها":"We agree on the number and dates of payments","تثبّت الحجز بالدفعة الأولى، والباقي على راحتك":"Confirm your booking with the first payment, the rest at your pace","تفاصيل الدفعات حسب الباقة وتاريخ العرس، تواصل معنا ونعطيك العرض كامل.":"Payment details depend on the package and wedding date. Contact us for a full offer.","اسأل عن التقسيط":"Ask about installments","صوّر سيلفي، وتطلع لك صورك":"Take a selfie, get your photos","أعراس ومؤتمرات وفعاليات واحتفالات صوّرناها. افتح المناسبة اللي حضرتها، والتقط سيلفي، ونطلع لك صورك بس من بين مئات الصور.":"Weddings, conferences, events and celebrations we covered. Open the one you attended, take a selfie, and we will show only your photos out of hundreds.","الكل":"All","أعراس":"Weddings","مؤتمرات وفعاليات":"Conferences and events","→ كل المعارض":"← All galleries","→ كل الأعراس":"← All weddings","معرض":"Gallery","المعرض":"Gallery","معرض عرس":"Wedding gallery","معرض مناسبة":"Event gallery","شاهد البث المباشر":"Watch the live stream","المعرض خاص":"Private gallery","اكتب الرمز اللي عطاك إياه المعرس أو فريق كلمة.":"Enter the code you received from the couple or the Kalima team.","افتح المعرض":"Open gallery","طلّع صورك":"Find your photos","صوّر سيلفي":"Take a selfie","أو ارفع صورة لك":"Or upload a photo of you","اعرض كل الصور":"Show all photos","صورتك ما تنرفع ولا تنحفظ. المطابقة تصير على جهازك أنت، وتنمسح أول ما تطلع النتيجة.":"Your photo is never uploaded or stored. Matching happens on your device and is discarded once results appear.","اضغط القلب على الصور اللي تعجبك، وأرسل اختياراتك لنا للطباعة أو الألبوم.":"Tap the heart on photos you like and send your picks to us for printing or the album.","كل الصور":"All photos","مسح الاختيارات":"Clear picks","أرسل اختياراتي لكلمة":"Send my picks to Kalima","برامج وبودكاست وفعاليات وبث":"Shows, podcasts, events and streams","نماذج من المشاريع والبرامج اللي أنتجها فريق كلمة أو أعدّ لها، لجهات حكومية ومؤسسات ومنصات محتوى.":"Selected projects and shows produced or developed by Kalima for government bodies, institutions and content platforms.","بث مباشر":"Live streaming","بودكاست وبرامج":"Podcasts and shows","منصات ومحتوى":"Platforms and content","بث صلاة التراويح والقيام":"Taraweeh and Qiyam prayer broadcast","إنتاج وبث مباشر لصلاة التراويح والقيام في شهر رمضان المبارك، بالتعاون مع وزارة العدل والشؤون الإسلامية والأوقاف.":"Production and live broadcast of Taraweeh and Qiyam prayers during Ramadan, in cooperation with the Ministry of Justice, Islamic Affairs and Endowments.","ليالي الفاتح":"Al Fateh Nights","فعالية دينية وثقافية في جامع أحمد الفاتح بالمنامة: محاضرات وأمسيات وأقسام تفاعلية للعائلة، مع تغطية إعلامية متكاملة.":"A religious and cultural event at Al Fateh Grand Mosque in Manama: lectures, evenings and family activity zones, with full media coverage.","بودكاست حريق":"Hareeq podcast","برنامج توعوي بالتعاون مع الدفاع المدني وأكاديمية تجليات السعادة للتدريب، يتناول الوقاية من الحرائق والتعامل معها.":"An awareness show with Civil Defence and Happiness Manifestation Training Academy on preventing and handling fires.","رواد Talk":"Rowad Talk","برنامج حواري أسبوعي يسلّط الضوء على رواد الأعمال البحرينيين وتجاربهم ونجاحاتهم.":"A weekly talk show highlighting Bahraini entrepreneurs, their journeys and successes.","فخر":"Fakhr","برنامج يحتفي بقصص الإنجاز والتحدي والإصرار، ويعطي مساحة لكل من صنع أثرًا.":"A show celebrating stories of achievement, challenge and determination.","بودكاست وصفة":"Wasfa podcast","برنامج توعوي صحي يقدّمه صيدلاني، يجيب عن أسئلة الناس عن الأدوية والاستخدام الصحيح لها.":"A health awareness show hosted by a pharmacist, answering questions about medicines and their correct use.","نجاحات":"Najahat","برنامج حواري يستضيف أصحاب القصص الناجحة والمشاريع المتميزة في البحرين.":"A talk show hosting people behind successful stories and outstanding projects in Bahrain.","شاللي صار؟":"Shalli Sar?","بودكاست اجتماعي يناقش العلاقات والسلوكيات في المجتمع بأسلوب قريب من الناس.":"A social podcast discussing relationships and behavior in society in a relatable way.","طاولة الموهوبين":"The Gifted Table","برنامج يسلّط الضوء على الأطفال الموهوبين ويقدّم نصائح للأهالي في اكتشاف المواهب ورعايتها.":"A show spotlighting gifted children and advising parents on discovering and nurturing talent.","منصة كلمة":"Kalima Platform","منصة محتوى عربية على يوتيوب وانستقرام تدعم صنّاع المحتوى الشباب وتنتج البودكاست والبرامج.":"An Arabic content platform on YouTube and Instagram that supports young creators and produces podcasts and shows.","كلمة للإنتاج الفني والإعلامي":"Kalima Artistic and Media Production","شركة بحرينية مقرها الحد، سجل تجاري رقم 171268-1. بدأنا بمنصة كلمة للمحتوى والبودكاست، وكبرنا لشركة إنتاج ودعاية وإعلان تخدم الوزارات والهيئات والشركات والأفراد، وندعم صنّاع المحتوى الشباب.":"A Bahraini company based in Hidd, CR 171268-1. We started as the Kalima content and podcast platform and grew into a production and advertising company serving ministries, authorities, companies and individuals, while supporting young content creators.","رؤيتنا":"Our vision","نكون الخيار الأول في تقديم خدمات إعلامية متميزة، مع دعم الشباب وصنّاع المحتوى.":"To be the first choice for outstanding media services, while supporting youth and content creators.","رسالتنا":"Our mission","نكون روّاد في الخدمات الإعلامية، نلبّي احتياجات عملائنا بأسعار منافسة.":"To lead in media services, meeting our clients' needs at competitive prices.","كيف نشتغل":"How we work","نسمع منك، نقترح خطة وسعر واضح، ننتج بفريق ومعدات احترافية، ونسلّمك المواد بالمقاسات اللي تحتاجها ونتابع معك.":"We listen, propose a clear plan and price, produce with a professional team and equipment, and deliver in the formats you need, with follow-up.","جهات حكومية وخاصة وثقت في كلمة.":"Government and private organizations that trust Kalima.","خبرنا عن مشروعك":"Tell us about your project","عبّ النموذج ويوصلنا طلبك على الواتساب جاهز، أو كلمنا مباشرة.":"Fill in the form and your request reaches us on WhatsApp, or contact us directly.","واتساب مباشر واتصال":"WhatsApp and calls","البريد الإلكتروني":"Email","العنوان":"Address","البحرين، الحد":"Hidd, Bahrain","الاسم":"Name","رقم الجوال":"Mobile number","الخدمة المطلوبة":"Service","باقة متكاملة / أكثر من خدمة":"Complete package / multiple services","تاريخ المناسبة أو التسليم":"Event or delivery date","تفاصيل الطلب":"Request details","جهّز الرسالة":"Prepare message","أرسل عبر واتساب":"Send via WhatsApp","نسخ الرسالة":"Copy message","احفظ الصورة":"Save photo","إغلاق":"Close","على الجوال: اضغط مطوّلًا على الصورة لحفظها.":"On mobile: long-press the photo to save it.","جاهز نبدأ؟":"Ready to start?","كلمنا اليوم ونرسل لك عرض السعر خلال وقت قصير.":"Contact us today and we will send you a quote shortly.","© كلمة للإنتاج الفني والإعلامي، البحرين. سجل تجاري 171268-1":"© Kalima Artistic and Media Production, Bahrain. CR 171268-1","كلمة، الرئيسية":"Kalima, home","كلمة للإنتاج الفني والمرئي":"Kalima Artistic and Visual Production","القائمة":"Menu","مدرسة عبدالرحمن كانو الدولية":"Abdul Rahman Kanoo International School","بنك البحرين للتنمية":"Bahrain Development Bank","صحيفة الوطن":"Al Watan newspaper","تلفزيون السعودية":"Saudi TV","إذاعة القرآن الكريم من الشارقة":"Sharjah Holy Quran Radio","مدارس الفلاح":"Al Falah Schools","هيئة الشارقة للإذاعة والتلفزيون":"Sharjah Broadcasting Authority","حملة صهيب الرومي للحج والعمرة":"Suhaib Alrumi Hajj and Umrah","الأرقم للحج والعمرة":"Al Arqam Hajj and Umrah","مجوهرات الكوهجي":"Kooheji Jewellery","إدارة الأوقاف السنية":"Sunni Endowments Directorate","مسرح البيادر":"Bayader Theater","حصين للأبحاث والدراسات":"Haseen Research and Studies","جمعية الإصلاح":"Al Eslah Society","الكلمة الطيبة":"Good Word","مارينو":"Merino","جمعية الهداية الإسلامية":"Al Hidaya Islamic Society","جمعية التربية الإسلامية":"Tarbeia Islamic Society","كاف الإنسانية":"KAF Humanitarian","الشهر الجاي":"Next month","الشهر اللي قبل":"Previous month","رمز المعرض":"Gallery code","تصفية الأعمال":"Filter work","شعار كلمة للإنتاج الفني والمرئي":"Kalima logo","مثال: تغطية عرس يوم الخميس، تصوير فوتو وفيديو مع بث مباشر، وودنا نقسّط المبلغ":"Example: wedding coverage on Thursday, photo and video with live streaming, and we would like installments","كلمة":"Kalima","روابط سريعة":"Quick links","راسلنا على واتساب":"Message us on WhatsApp","قريب نضيف معارض الأعراس هنا.":"Wedding galleries coming soon.","ما فيه معارض منشورة هنا للحين.":"No galleries published yet.","سجّل دخولك لعرض معارض الصور.":"Sign in to view the photo galleries.","المعارض تتأخر في التحميل…":"Galleries are taking a while to load…","تعذّر تحميل المعارض.":"Could not load galleries.","نحمّل الصور…":"Loading photos…","الصور تتأخر في التحميل، جرّب بعد شوي.":"Photos are slow to load, try again shortly.","تعذّر تحميل الصور.":"Could not load photos.","المعرض غير موجود":"Gallery not found","المعرض يحتاج تسجيل دخول لعرض الصور.":"Please sign in to view the gallery."}
+;
+(function(){
+  const de=document.documentElement;
+  if(lang!='en'){de.lang='ar';de.dir='rtl';return}
+  de.lang='en';de.dir='ltr';document.title='Kalima | Advertising, production and live streaming in Bahrain';
+  const skip=n=>{const e=n.nodeType==1?n:n.parentElement;return !e||e.closest('script,style,[data-view=admin],.admin,#adm')};
+  const tr=n=>{
+    if(n.nodeType==3){const v=n.nodeValue,t=v.trim();if(t&&EN[t]&&!skip(n))n.nodeValue=v.replace(t,EN[t]);return}
+    if(n.nodeType!=1||skip(n))return;
+    for(const a of ['placeholder','aria-label','alt','title']){const v=n.getAttribute(a);if(v&&EN[v.trim()])n.setAttribute(a,EN[v.trim()])}
+    const w=document.createTreeWalker(n,5);let c;while(c=w.nextNode()){if(c.nodeType==3)tr(c);else if(!skip(c))for(const a of ['placeholder','aria-label','alt','title']){const v=c.getAttribute(a);if(v&&EN[v.trim()])c.setAttribute(a,EN[v.trim()])}}
+  };
+  tr(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')tr(m.target);else m.addedNodes.forEach(tr)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+const AR=n=>Number(n||0).toLocaleString(lang=='en'?'en-US':'ar-EG');
+const money=n=>Number(n||0).toLocaleString(lang=='en'?'en-US':'ar-EG',{maximumFractionDigits:0})+L(' د.ب',' BHD');
+const safeUrl=u=>typeof u=='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:'';
+const waNum=()=>String((SITE.text||{}).whatsapp||T0.whatsapp).replace(/\D/g,'')||T0.whatsapp;
+const waLink=t=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const okImg=u=>typeof u=='string'&&/^(img\/|clients\/|\/_blob\/)[\w\-./%]+$/.test(u)?u:'';
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const I={
+social:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+mkt:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>',
+photo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+live:'<circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+ring:'<circle cx="12" cy="14" r="6"/><path d="m9 4 3 4 3-4z"/>',
+event:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+edit:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>',
+motion:'<path d="M5 19c3-8 5-14 7-14s2 7 4 7 2-3 3-5"/><circle cx="5" cy="19" r="1.5"/>',
+design:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.3-1-1.4-1-2.4s.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+copy:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2"/>'
+};
+const IC={social:'سوشال ميديا',mkt:'تسويق وإعلانات',photo:'تصوير',video:'فيديو',live:'بث مباشر',ring:'أعراس',event:'فعاليات',edit:'مونتاج',motion:'موشن',design:'تصميم',voice:'صوت',copy:'كتابة',web:'مواقع'};
+const CAT={live:'بث مباشر',event:'فعاليات',pod:'بودكاست وبرامج',brand:'منصات ومحتوى',wed:'أعراس'};
+
+/* ---------- defaults ---------- */
+const T0={};document.querySelectorAll('[data-k]').forEach(e=>{T0[e.dataset.k]=e.textContent.trim()});
+T0.whatsapp='97335489798';T0.siteUrl='https://claude.ai/artifact/7vhMpKXzXQEPno8YZ6ngfG';T0.instDown='';T0.instMax='6';T0.heroImg='img/svc-video.jpg';T0.wedImg='img/svc-photo.jpg';
+const sv=(ic,t,d,tags,hot,home)=>({ic,t,d,tags,hot:!!hot,home:!!home});
+const DEF={
+services:[
+sv('social','إدارة السوشال ميديا','خطة محتوى شهرية، تصميم ونشر، ردود وتقارير أداء لحساباتك.',['انستقرام','تيك توك','إكس','سناب'],0,1),
+sv('mkt','التسويق الرقمي والإعلانات','حملات إعلانية ممولة واستهداف دقيق يوصلك لعميلك الصح.',['حملات ممولة','مؤثرين','تقارير']),
+sv('photo','التصوير الفوتوغرافي','تصوير منتجات وفعاليات وبورتريه وأزياء بجودة احترافية.',['منتجات','فعاليات','أزياء']),
+sv('video','التصوير والإنتاج المرئي','إعلانات وبرامج وبودكاست وأفلام تعريفية من الفكرة للتسليم.',['إعلانات','بودكاست','أفلام تعريفية'],0,1),
+sv('live','البث المباشر','بث متعدد الكاميرات للفعاليات والأعراس والمناسبات والصلوات.',['يوتيوب','انستقرام','شاشات'],0,1),
+sv('ring','تغطية وتنظيم الأعراس','تصوير وبث وتنظيم كامل لليلة العرس، مع إمكانية التقسيط ومعرض سيلفي للمعازيم.',['فوتو وفيديو','بث','تقسيط'],1,1),
+sv('event','المؤتمرات والفعاليات','تنظيم وتسويق المؤتمرات والمعارض والفعاليات من التخطيط للتنفيذ.',['تنظيم','تسويق فعاليات','تغطية'],0,1),
+sv('edit','المونتاج','مونتاج احترافي، تلوين، ومؤثرات وريلز جاهزة للنشر.',['ريلز','تلوين','ترجمة']),
+sv('motion','الموشن جرافيك والأنيميشن','فيديوهات شرح وإعلانات متحركة وشعارات متحركة.',['شرح','إعلانات','شعارات']),
+sv('design','التصميم الجرافيكي والهويات','هويات بصرية، تصاميم سوشال، مطبوعات وبروفايلات شركات.',['هوية','مطبوعات','سوشال'],0,1),
+sv('voice','التسجيل والتعليق الصوتي','استوديو تسجيل وتعليق صوتي للإعلانات والبرامج والبودكاست.',['تعليق صوتي','بودكاست']),
+sv('copy','كتابة المحتوى','نصوص إعلانية وسكربتات وكابشنات بلغة تشبه جمهورك.',['سكربتات','كابشن','إعلانات']),
+sv('web','تصميم المواقع والأنظمة الإلكترونية','مواقع شركات ومتاجر وأنظمة إلكترونية مخصصة لعملك.',['مواقع','متاجر','أنظمة'])],
+packages:[
+{t:'التصوير الفوتوغرافي',d:'تغطية الملكة والعرس والزفة، بورتريهات للمعرس والعائلة، وألبوم مختار جاهز للطباعة والانستقرام.'},
+{t:'الفيديو والمونتاج',d:'فيلم العرس كامل، فيديو هايلايت قصير، وريلز جاهزة للنشر خلال أيام.'},
+{t:'البث المباشر',d:'بث للأهل والأحباب داخل وخارج البحرين، بجودة عالية وأكثر من زاوية تصوير.'},
+{t:'معرض سيلفي للمعازيم',d:'نرفع صور العرس في معرض خاص، وكل معزوم يطلّع صوره بسيلفي من جواله.'},
+{t:'التنظيم والتنسيق',d:'جدول الليلة، الكوشة والإضاءة والصوت، والتنسيق مع القاعة والموردين لين آخر ضيف.'}],
+works:[
+{cat:'live',t:'بث صلاة التراويح والقيام',d:'إنتاج وبث مباشر لصلاة التراويح والقيام في شهر رمضان المبارك، بالتعاون مع وزارة العدل والشؤون الإسلامية والأوقاف.',img:'img/w-tarawih.jpg'},
+{cat:'event',t:'ليالي الفاتح',d:'فعالية دينية وثقافية في جامع أحمد الفاتح بالمنامة: محاضرات وأمسيات وأقسام تفاعلية للعائلة، مع تغطية إعلامية متكاملة.',img:'img/w-fateh.jpg'},
+{cat:'pod',t:'بودكاست حريق',d:'برنامج توعوي بالتعاون مع الدفاع المدني وأكاديمية تجليات السعادة للتدريب، يتناول الوقاية من الحرائق والتعامل معها.',img:'img/w-hareeq.jpg'},
+{cat:'pod',t:'رواد Talk',d:'برنامج حواري أسبوعي يسلّط الضوء على رواد الأعمال البحرينيين وتجاربهم ونجاحاتهم.',img:'img/w-rowad.jpg'},
+{cat:'pod',t:'فخر',d:'برنامج يحتفي بقصص الإنجاز والتحدي والإصرار، ويعطي مساحة لكل من صنع أثرًا.',img:'img/w-fakhr.jpg'},
+{cat:'pod',t:'بودكاست وصفة',d:'برنامج توعوي صحي يقدّمه صيدلاني، يجيب عن أسئلة الناس عن الأدوية والاستخدام الصحيح لها.',img:''},
+{cat:'pod',t:'نجاحات',d:'برنامج حواري يستضيف أصحاب القصص الناجحة والمشاريع المتميزة في البحرين.',img:''},
+{cat:'pod',t:'شاللي صار؟',d:'بودكاست اجتماعي يناقش العلاقات والسلوكيات في المجتمع بأسلوب قريب من الناس.',img:''},
+{cat:'pod',t:'طاولة الموهوبين',d:'برنامج يسلّط الضوء على الأطفال الموهوبين ويقدّم نصائح للأهالي في اكتشاف المواهب ورعايتها.',img:''},
+{cat:'brand',t:'منصة كلمة',d:'منصة محتوى عربية على يوتيوب وانستقرام تدعم صنّاع المحتوى الشباب وتنتج البودكاست والبرامج.',img:''}],
+logos:['مدرسة عبدالرحمن كانو الدولية','بنك البحرين للتنمية','صحيفة الوطن','تلفزيون السعودية','إذاعة القرآن الكريم من الشارقة','مدارس الفلاح','هيئة الشارقة للإذاعة والتلفزيون','حملة صهيب الرومي للحج والعمرة','Bahrain Fighters','الأرقم للحج والعمرة','Optical Zone','مجوهرات الكوهجي','De Padel','إدارة الأوقاف السنية','مسرح البيادر','حصين للأبحاث والدراسات','Padel Mania','جمعية الإصلاح','الكلمة الطيبة','Thawabit Interior','مارينو','جمعية الهداية الإسلامية','جمعية التربية الإسلامية','كاف الإنسانية'].map((n,i)=>({n,img:'clients/c'+String(i).padStart(2,'0')+'.jpg'})),
+booked:[],
+names:['وزارة الإعلام','وزارة الخارجية','وزارة الصناعة والتجارة','وزارة الأشغال','وزارة شؤون الشباب','مجلس الشورى','المجلس الأعلى للمرأة','هيئة البحرين للسياحة والمعارض','هيئة البحرين للثقافة والآثار','هيئة تنظيم الاتصالات','معهد البحرين للتنمية السياسية','المحافظة الجنوبية','بورصة البحرين','بنك البحرين الوطني','بيون','أركبيتا','كريدي ماكس','إيزي باي','جاهز','كيتا','أسري','روابي القابضة','سنوايت','مجوهرات آسيا','مراسي جاليريا','سوق البراحة','الاتحاد البحريني للرياضات البارالمبية','MBC']
+};
+const G=[['svc-video.jpg','إنتاج البرامج والمقابلات'],['svc-photo.jpg','التصوير الفوتوغرافي'],['svc-social.jpg','إدارة الحسابات'],['svc-design.jpg','التصميم الجرافيكي'],['svc-live.jpg','البث المباشر'],['svc-voice.jpg','التسجيل الصوتي'],['svc-copy.jpg','كتابة المحتوى'],['w-fateh.jpg','فعالية ليالي الفاتح']];
+
+let SITE={text:clone(T0),...clone(DEF)};
+const WD_AR=['ح','ن','ث','ر','خ','ج','س'],WD_EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+function calendar(el,state,opt){
+  const m=state.m;const y=m.getFullYear(),mo=m.getMonth();
+  const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();
+  const booked=new Set(opt.booked()),today=ymd(new Date());
+  const title=m.toLocaleDateString(lang=='en'?'en-US':'ar-EG',{month:'long',year:'numeric'});
+  let h=`<div class="ch"><button type="button" data-nav="1" aria-label="${L('الشهر الجاي','Next month')}">${lang=='en'?'›':'‹'}</button><b>${title}</b><button type="button" data-nav="-1" aria-label="${L('الشهر اللي قبل','Previous month')}">${lang=='en'?'‹':'›'}</button></div><div class="cg">`;
+  if(lang=='en')h=h.replace('data-nav="1"','data-nav="X"').replace('data-nav="-1"','data-nav="1"').replace('data-nav="X"','data-nav="-1"');
+  h+=(lang=='en'?WD_EN:WD_AR).map(w=>`<span class="wd">${w}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=days;d++){const k=ymd(new Date(y,mo,d));const past=k<today&&!opt.admin;
+    h+=`<button type="button" class="d${booked.has(k)?' b':''}${k==state.sel?' sel':''}${k==today?' today':''}" data-day="${k}"${past?' disabled':''} aria-label="${k}${booked.has(k)?' '+L('محجوز','booked'):''}">${AR(d)}</button>`}
+  el.innerHTML=h+'</div>';
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.nav){state.m=new Date(y,mo+ +b.dataset.nav,1);calendar(el,state,opt);return}
+    if(b.dataset.day){state.sel=b.dataset.day;opt.pick(b.dataset.day);calendar(el,state,opt)}};
+}
+const calPubS={m:new Date(new Date().getFullYear(),new Date().getMonth(),1),sel:''};
+function drawCalPub(){
+  calendar($('calPub'),calPubS,{booked:()=>SITE.booked||[],pick:k=>{
+    const b=(SITE.booked||[]).includes(k);const r=$('calRes');
+    const nice=new Date(k+'T12:00').toLocaleDateString(lang=='en'?'en-US':'ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    r.className='calres '+(b?'no':'ok');r.textContent=b?L('للأسف '+nice+' محجوز. جرّب يوم ثاني أو كلمنا.','Sorry, '+nice+' is booked. Try another day or contact us.'):L(nice+' متاح ✓','✓ '+nice+' is available');
+    const a=$('calBook');a.hidden=b;a.href=waLink(L('السلام عليكم، أبي أحجز تغطية عرس بتاريخ ','Hello, I would like to book wedding coverage on ')+k);
+  }});
+}
+function drawCalc(){
+  const P=(SITE.packages||[]).map((p,i)=>({...p,i})).filter(p=>+p.price>0);
+  $('calcCard').hidden=!P.length;if(!P.length)return;
+  const keep=new Set([...$('calcPk').querySelectorAll('input:checked')].map(x=>x.value));
+  $('calcPk').innerHTML=P.map(p=>`<label><span><input type="checkbox" value="${p.i}"${keep.size?(keep.has(String(p.i))?' checked':''):' checked'}> ${esc(p.t)}</span><span>${money(p.price)}</span></label>`).join('');
+  const mx=Math.max(1,Math.min(24,parseInt((SITE.text||{}).instMax)||6)),cur=+$('calcN').value||Math.min(3,mx);
+  $('calcN').innerHTML=Array.from({length:mx},(_, i)=>`<option value="${i+1}"${i+1==Math.min(cur,mx)?' selected':''}>${AR(i+1)} ${i?L('دفعات','payments'):L('دفعة وحدة','single payment')}</option>`).join('');
+  calc();
+}
+function calc(){
+  const P=SITE.packages||[];
+  const tot=[...$('calcPk').querySelectorAll('input:checked')].reduce((a,x)=>a+(+P[+x.value]?.price||0),0);
+  const n=+$('calcN').value||1;const dp=Math.max(0,Math.min(90,parseFloat((SITE.text||{}).instDown)||0));
+  const down=n>1?tot*dp/100:tot,rest=n>1?(tot-down)/(dp>0?n-1:n):0;
+  $('calcOut').innerHTML=`<div><span>${L('المجموع','Total')}</span><b>${money(tot)}</b></div>`+(n>1?(dp>0?`<div><span>${L('الدفعة الأولى','First payment')} (${AR(dp)}٪)</span><b>${money(down)}</b></div><div class="cbig"><span>${L('وبعدها','Then')} ${AR(n-1)} ${L('دفعات، كل دفعة','payments of')}</span><b>${money(rest)}</b></div>`:`<div class="cbig"><span>${AR(n)} ${L('دفعات، كل دفعة','payments of')}</span><b>${money(rest)}</b></div>`):'');
+}
+document.addEventListener('change',e=>{if(e.target.closest('#calcCard'))calc()});
+let db=null,assets=null,dl=null,isAdmin=false,events=[];
+
+/* ---------- render site ---------- */
+const svCard=s=>`<article class="${s.hot?'hot':''}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[s.ic]||I.photo}</svg></span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${(s.tags||[]).filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`;
+const gal=a=>a.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
+$('gal').innerHTML=gal(G.slice(0,4));$('gal2').innerHTML=gal(G);
+let wf='all';
+function drawWorks(){
+  const W=SITE.works||[];const cats=['all',...new Set(W.map(w=>w.cat).filter(c=>CAT[c]))];
+  if(!cats.includes(wf))wf='all';
+  $('flt').innerHTML=cats.map(c=>`<button type="button" data-f="${c}" aria-pressed="${c==wf}">${c=='all'?'الكل':CAT[c]}</button>`).join('');
+  const cols=['#B02F8C','#D93E55','#141217'];
+  $('wk').innerHTML=W.filter(w=>wf=='all'||w.cat==wf).map((w,i)=>{const im=okImg(w.img);return `<article><div class="im">${im?`<img src="${esc(im)}" alt="${esc(w.t)}" loading="lazy">`:`<div class="ph" style="background:${cols[i%3]}">${esc(w.t)}</div>`}</div><div class="tx"><span class="cat">${esc(CAT[w.cat]||'')}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div></article>`}).join('');
+}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wf=b.dataset.f;drawWorks()}});
+function renderSite(){
+  const T={...T0,...(SITE.text||{})};
+  document.querySelectorAll('[data-k]').forEach(e=>{if(T[e.dataset.k]!=null)e.textContent=T[e.dataset.k]});
+  document.querySelectorAll('[data-img]').forEach(e=>{const u=okImg(T[e.dataset.img]);if(u)e.src=u});
+  const wa=String(T.whatsapp||'').replace(/\D/g,'')||T0.whatsapp;
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+wa);
+  $('mailA').href='mailto:'+encodeURIComponent(T.email||'').replace('%40','@');
+  $('igA').href='https://instagram.com/'+encodeURIComponent(String(T.instagram||'').replace(/^@/,''));
+  const S=SITE.services||[];
+  $('svHome').innerHTML=S.filter(s=>s.home).map(svCard).join('');
+  $('svAll').innerHTML=S.map(svCard).join('');
+  $('f-svc').innerHTML=S.map(s=>`<option>${esc(s.t)}</option>`).join('')+'<option>باقة متكاملة / أكثر من خدمة</option>';
+  $('pk').innerHTML=(SITE.packages||[]).map((p,i)=>`<article><span class="n">${AR(i+1)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${+p.price>0?`<span class="pr">${L('يبدأ من','From')} ${money(p.price)}</span>`:''}</article>`).join('');
+  drawCalPub();drawCalc();
+  const lg=(SITE.logos||[]).filter(l=>okImg(l.img)).map(l=>`<figure title="${esc(l.n)}"><img src="${esc(okImg(l.img))}" alt="${esc(l.n)}" loading="lazy"></figure>`).join('');
+  $('lg').innerHTML=lg;$('lg2').innerHTML=lg;$('mq').innerHTML=lg+lg.replaceAll('<figure ','<figure aria-hidden="true" ');
+  const cl=(SITE.names||[]).filter(Boolean).map(c=>`<span>${esc(c)}</span>`).join('');
+  $('cl').innerHTML=cl;$('cl2').innerHTML=cl;
+  drawWorks();
+}
+renderSite();
+
+/* ---------- galleries (public) ---------- */
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const camIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const evCard=e=>`<a href="#g-${esc(e.id)}"><div class="cv">${e.cover?`<img src="${blob(e.cover)}" alt="" loading="lazy">`:camIc}${e.pub===false?'<span class="hid">مخفي</span>':''}<span class="cnt">${AR(e.count||0)} ${L('صورة','photos')}</span>${e.code?`<span class="hid" style="top:auto;bottom:10px;inset-inline-start:auto;inset-inline-end:10px;background:#0F0E12cc">${L('خاص','Private')}</span>`:''}</div><div class="tx"><small>${e.type=='wedding'?L('عرس','Wedding'):L('مناسبة','Event')}${e.date?L(' ، ',', ')+esc(e.date):''}</small><b>${esc(e.name)}</b><span>${L('دوّر على صورك ←','Find your photos →')}</span></div></a>`;
+let gseg='all';
+function drawGalleries(msg){
+  const vis=events.filter(e=>isAdmin||e.pub!==false);
+  const em=t=>`<div class="empty2">${t}</div>`;
+  const w=vis.filter(e=>e.type=='wedding');
+  $('wedGrid').innerHTML=w.length?w.map(evCard).join(''):em(msg||'قريب نضيف معارض الأعراس هنا.');
+  $('homeWed').innerHTML=w.length?w.slice(0,3).map(evCard).join(''):em(msg||'قريب نضيف معارض الأعراس هنا.');
+  const a=vis.filter(e=>gseg=='all'||e.type==gseg);
+  $('allGrid').innerHTML=a.length?a.map(evCard).join(''):em(msg||'ما فيه معارض منشورة هنا للحين.');
+  if(isAdmin)drawGList();
+}
+$('gseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gseg=b.dataset.t;$('gseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));drawGalleries()});
+drawGalleries('');
+
+/* ---------- one gallery ---------- */
+let cur='',photos=[],unsub=null,shown=[],fa=null;
+const st=t=>{$('ph-status').textContent=t||''};
+function renderGrid(list,title,admin){
+  const g=admin?$('ag-grid'):$('ph-grid');if(!g)return;
+  if(!admin){shown=list;$('ph-title').textContent=title}
+  g.textContent='';
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=admin?'ما فيه صور. ارفع صور المعرض من فوق.':L('ما لقينا صور هنا.','No photos found here.');g.appendChild(e);return}
+  const picks=getPicks();
+  const ev=events.find(e=>e.id==cur);
+  for(const p of list){
+    const f=document.createElement('figure');f.dataset.id=p.id;
+    const i=document.createElement('img');i.loading='lazy';i.alt='';i.src=blob(p.asset);f.appendChild(i);
+    const no=document.createElement('span');no.className='no';no.dir='ltr';no.textContent='#'+AR(photos.indexOf(p)+1);f.appendChild(no);
+    if(!admin){const h=document.createElement('button');h.type='button';h.className='hrt';h.dataset.pick=p.id;h.setAttribute('aria-pressed',picks.includes(p.id));h.setAttribute('aria-label',L('اختر الصورة','Pick photo'));h.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';f.appendChild(h)}
+    if(admin){
+      if(ev&&ev.cover==p.asset)f.classList.add('isc');
+      const x=document.createElement('button');x.type='button';x.className='x';x.textContent='حذف';x.dataset.del=p.id;f.appendChild(x);
+      const c=document.createElement('button');c.type='button';c.className='cvb';c.textContent=ev&&ev.cover==p.asset?'الغلاف':'اجعلها غلاف';c.dataset.cov=p.asset;f.appendChild(c);
+    }
+    g.appendChild(f);
+  }
+}
+const pkKey=()=>'kalima-picks-'+cur;
+function getPicks(){try{return JSON.parse(localStorage.getItem(pkKey())||'[]')}catch(_){return window.__pk?.[cur]||[]}}
+function setPicks(a){try{localStorage.setItem(pkKey(),JSON.stringify(a))}catch(_){(window.__pk=window.__pk||{})[cur]=a}drawPickbar()}
+function drawPickbar(){
+  const a=getPicks().filter(id=>photos.some(p=>p.id==id));$('pickbar').hidden=!a.length;if(!a.length)return;
+  $('pick-st').textContent=L('اخترت '+AR(a.length)+' صورة','You picked '+AR(a.length)+' photos');
+  const ev=events.find(e=>e.id==cur);const nums=a.map(id=>'#'+(photos.findIndex(p=>p.id==id)+1)).join('، ');
+  $('pick-send').href=waLink(L('السلام عليكم، هذي الصور اللي اخترتها من معرض ','Hello, these are the photos I picked from the gallery ')+(ev?ev.name:'')+':\n'+nums);
+}
+const unlocked=id=>{try{return sessionStorage.getItem('kalima-code-'+id)=='1'}catch(_){return !!(window.__ul||{})[id]}};
+function setUnlocked(id){try{sessionStorage.setItem('kalima-code-'+id,'1')}catch(_){(window.__ul=window.__ul||{})[id]=1}}
+function pick(id){
+  if(id===cur&&unsub)return;
+  cur=id;if(unsub){unsub();unsub=null}photos=[];
+  renderGrid([],'كل الصور');if(isAdmin)renderGrid([],'',true);
+  if(!id||!db)return;
+  st('نحمّل الصور…');
+  const t=setTimeout(()=>st('الصور تتأخر في التحميل، جرّب بعد شوي.'),10000);
+  unsub=db.collection('photos').where('ev','==',id).onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(t);st('')}
+    photos=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));
+    renderGrid(photos,L('كل الصور','All photos')+' ('+AR(photos.length)+')');drawPickbar();
+    if(isAdmin)renderGrid(photos,'',true);
+  },()=>{clearTimeout(t);st('تعذّر تحميل الصور.')});
+}
+function showGallery(id){
+  const ev=events.find(e=>e.id==id);
+  $('g-name').textContent=ev?ev.name:(db?'المعرض غير موجود':'المعرض');
+  $('g-type').textContent=ev?(ev.type=='wedding'?'معرض عرس':'معرض مناسبة'):'معرض';
+  $('g-date').textContent=ev&&ev.date?ev.date:'';
+  $('gback').href=ev&&ev.type=='wedding'?'#weddings':'#gallery';
+  $('gback').textContent=ev&&ev.type=='wedding'?'→ كل الأعراس':'→ كل المعارض';
+  const lv=safeUrl(ev&&ev.live);$('g-live').hidden=!lv;if(lv){$('g-live').href=lv;$('g-live').target='_blank';$('g-live').rel='noopener'}
+  const locked=!!(ev&&ev.code)&&!isAdmin&&!unlocked(id);
+  $('g-lock').hidden=!locked;$('g-tools').hidden=locked;
+  if(locked){pick('');$('ph-title').textContent=L('المعرض خاص','Private gallery');$('ph-grid').innerHTML='<div class="empty">'+L('اكتب رمز المعرض عشان تشوف الصور.','Enter the gallery code to see the photos.')+'</div>';$('pickbar').hidden=true;return}
+  pick(ev?id:'');
+  if(!db)st(L('المعرض يحتاج تسجيل دخول لعرض الصور.','Please sign in to view the gallery.'));
+}
+
+/* face matching */
+async function loadNet(net,name){
+  const m=await (await fetch('models/'+name+'-weights_manifest.json')).json();
+  const b=atob((await (await fetch('models/'+name+'.txt')).text()).trim());
+  const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  net.loadFromWeightMap(faceapi.tf.io.decodeWeights(u.buffer,m.flatMap(g=>g.weights)));
+}
+function loadFA(say){
+  if(fa)return fa;
+  fa=new Promise((res,rej)=>{
+    say(L('نجهّز التعرّف على الوجوه، أول مرة تاخذ ثواني…','Preparing face recognition, the first time takes a few seconds…'));
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js';
+    s.onload=async()=>{try{const n=faceapi.nets;await loadNet(n.ssdMobilenetv1,'ssd_mobilenetv1_model');await loadNet(n.faceLandmark68Net,'face_landmark_68_model');await loadNet(n.faceRecognitionNet,'face_recognition_model');res(faceapi)}catch(e){fa=null;rej(e)}};
+    s.onerror=()=>{fa=null;rej(new Error('load'))};
+    document.head.appendChild(s);
+  });
+  return fa;
+}
+async function toCanvas(file,max){
+  const bm=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const k=Math.min(1,max/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();return c;
+}
+const dist=(a,b)=>{let s=0;for(let i=0;i<128;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s)};
+async function findMe(e){
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(!cur){st(L('افتح معرض أول.','Open a gallery first.'));return}
+  try{
+    const F=await loadFA(st);st(L('ندوّر على وجهك…','Looking for your face…'));
+    let c=await toCanvas(file,900);
+    const r=await F.detectSingleFace(c,new F.SsdMobilenetv1Options({minConfidence:.5})).withFaceLandmarks().withFaceDescriptor();
+    c.width=c.height=0;c=null;
+    if(!r){st(L('ما قدرنا نشوف وجهك بوضوح. جرّب صورة بإضاءة أحسن ووجهك كامل فيها.','We could not see your face clearly. Try a brighter photo with your full face.'));return}
+    const me=r.descriptor;
+    const m=photos.map(p=>({p,d:Math.min(9,...(p.faces||[]).map(f=>dist(me,f)))})).filter(x=>x.d<.52).sort((a,b)=>a.d-b.d).map(x=>x.p);
+    st('');renderGrid(m,m.length?L('لقينا لك '+AR(m.length)+' صورة','We found '+AR(m.length)+' photos of you'):L('ما لقينا صور لك في هالمعرض','No photos of you in this gallery'));
+  }catch(err){st(L('صار خطأ في تجهيز التعرّف على الوجوه. حدّث الصفحة وجرّب مرة ثانية.','Face recognition failed to load. Refresh and try again.'))}
+}
+$('ph-selfie').addEventListener('change',findMe);$('ph-upself').addEventListener('change',findMe);
+$('ph-all').addEventListener('click',()=>renderGrid(photos,L('كل الصور','All photos')+' ('+AR(photos.length)+')'));
+$('g-unlock').addEventListener('click',()=>{
+  const ev=events.find(e=>e.id==cur||location.hash=='#g-'+e.id);if(!ev)return;
+  if($('g-code').value.trim()==String(ev.code).trim()){setUnlocked(ev.id);$('g-code').value='';showGallery(ev.id)}
+  else $('g-lockst').textContent=L('الرمز غلط، تأكد منه وجرّب مرة ثانية.','Wrong code, please try again.');
+});
+$('g-code').addEventListener('keydown',e=>{if(e.key=='Enter')$('g-unlock').click()});
+$('pick-clr').addEventListener('click',()=>{setPicks([]);renderGrid(shown,$('ph-title').textContent)});
+$('ph-grid').addEventListener('click',e=>{
+  const h=e.target.closest('[data-pick]');
+  if(h){const a=getPicks();const id=h.dataset.pick;const i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);setPicks(a);h.setAttribute('aria-pressed',i<0);return}
+  const f=e.target.closest('figure');if(!f)return;
+  const p=shown.find(x=>x.id==f.dataset.id);if(!p)return;
+  $('lb-img').src=blob(p.asset);$('lb-dl').hidden=!dl;$('lb-tip').textContent=L('على الجوال: اضغط مطوّلًا على الصورة لحفظها.','On mobile: long-press the photo to save it.');$('lb-dl').dataset.a=p.asset;$('lb').showModal();
+});
+$('lb-x').addEventListener('click',()=>$('lb').close());
+$('lb').addEventListener('click',e=>{if(e.target.id=='lb')$('lb').close()});
+$('lb-dl').addEventListener('click',async e=>{
+  const a=e.target.dataset.a;if(!a||!dl)return;
+  try{const b=await (await fetch(blob(a))).blob();await dl.save({filename:'kalima-'+a.slice(0,8)+'.jpg',data:b})}catch(_){$('lb-tip').textContent='ما تم الحفظ. اضغط مطوّلًا على الصورة واحفظها.'}
+});
+
+/* ---------- routing ---------- */
+const views=[...document.querySelectorAll('[data-view]')].map(v=>v.dataset.view);
+$('fnav').innerHTML=[...$('nav').querySelectorAll('a:not(.adm-link)')].map(a=>a.outerHTML).join('');
+function route(){
+  let h=location.hash.slice(1),gid='';
+  if(h=='wed-list'){h='weddings'}
+  if(h.startsWith('g-')){gid=h.slice(2);h='g'}
+  if(!views.includes(h))h='home';
+  document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('on',v.dataset.view==h));
+  const nh=h=='g'?'gallery':h;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+nh?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(h=='g')showGallery(gid);
+  if(location.hash=='#wed-list')setTimeout(()=>$('wed-list').scrollIntoView(),0);else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){const s=$('f-svc');const o=[...s.options].find(o=>(o.text==a.dataset.svc||o.text==EN[a.dataset.svc]));if(o)s.value=o.value}});
+
+/* ---------- quote form ---------- */
+$('qf').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const t=['السلام عليكم، أبي عرض سعر من شركة كلمة',v('f-name')&&'الاسم: '+v('f-name'),v('f-phone')&&'الجوال: '+v('f-phone'),'الخدمة: '+v('f-svc'),v('f-date')&&'التاريخ: '+v('f-date'),v('f-msg')&&'التفاصيل: '+v('f-msg')].filter(Boolean).join('\n');
+  $('msg').textContent=t;$('waLink').href=waLink(t);$('out').classList.add('on');
+  if(db&&!qf_sent){qf_sent=true;db.collection('leads').add({name:v('f-name').slice(0,120),phone:v('f-phone').slice(0,40),svc:v('f-svc').slice(0,120),date:v('f-date'),msg:v('f-msg').slice(0,2000),st:'new',at:Date.now()}).catch(()=>{})}});
+let qf_sent=false;$('qf').addEventListener('input',()=>{qf_sent=false});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('msg').textContent);e.target.textContent='تم النسخ'}catch(_){e.target.textContent='انسخ النص يدويًا'}});
+
+/* ---------- ADMIN ---------- */
+let D=null,dirty=false;
+const markDirty=()=>{dirty=true;$('savebar').hidden=false;$('save-st').textContent='عندك تغييرات ما انحفظت'};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x==b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==b.dataset.p))});
+
+const TXT=[['heroTitle','عنوان الصفحة الرئيسية'],['heroLead','وصف الصفحة الرئيسية','area'],['tagline','الشعار النصي'],['heroImg','صورة الواجهة الرئيسية','img'],['svcTitle','عنوان صفحة الخدمات'],['svcLead','وصف صفحة الخدمات','area'],['wedTitle','عنوان صفحة الأعراس'],['wedLead','وصف صفحة الأعراس','area'],['wedImg','صورة صفحة الأعراس','img'],['instTitle','عنوان التقسيط'],['instLead','وصف التقسيط','area'],['instNote','ملاحظة التقسيط','area'],['instDown','نسبة الدفعة الأولى في حاسبة التقسيط (٪، اتركها فاضية إذا ما فيه)'],['instMax','أقصى عدد دفعات في الحاسبة'],['workTitle','عنوان صفحة الأعمال'],['workLead','وصف صفحة الأعمال','area'],['aboutLead','نبذة من نحن','area'],['vision','رؤيتنا','area'],['mission','رسالتنا','area'],['how','كيف نشتغل','area'],['whatsapp','رقم الواتساب (أرقام فقط مع 973)'],['phone','رقم الجوال كما يظهر'],['email','البريد الإلكتروني'],['instagram','حساب انستقرام'],['address','العنوان'],['siteUrl','رابط الموقع (يُستخدم في أكواد QR، غيّره لما تنقل على الدومين)']];
+const LISTS={
+ svc:{key:'services',fields:[['t','اسم الخدمة'],['ic','الأيقونة','select',IC],['d','الوصف','area'],['tags','كلمات مفتاحية (افصل بفاصلة)','tags'],['home','تظهر في الرئيسية','check'],['hot','مميزة باللون','check']],blank:()=>sv('photo','خدمة جديدة','',[])},
+ pk:{key:'packages',fields:[['t','العنوان'],['price','السعر يبدأ من (د.ب، اختياري، يفعّل الحاسبة)'],['d','الوصف','area']],blank:()=>({t:'بند جديد',d:''})},
+ wk:{key:'works',fields:[['t','اسم العمل'],['cat','التصنيف','select',CAT],['d','الوصف','area'],['img','الصورة','img']],blank:()=>({cat:'event',t:'عمل جديد',d:'',img:''})},
+ cl:{key:'logos',fields:[['n','اسم الجهة'],['img','اللوقو','img']],blank:()=>({n:'جهة جديدة',img:''})}
+};
+const inp=(path,f,val)=>{const [k,label,type,opts]=f;const id='e-'+path.replace(/\W/g,'-');
+  if(type=='area')return `<label class="wide">${label}<textarea id="${id}" data-path="${path}">${esc(val)}</textarea></label>`;
+  if(type=='select')return `<label>${label}<select id="${id}" data-path="${path}">${Object.entries(opts).map(([v,l])=>`<option value="${v}"${v==val?' selected':''}>${l}</option>`).join('')}</select></label>`;
+  if(type=='check')return `<label class="chk"><input type="checkbox" id="${id}" data-path="${path}"${val?' checked':''}>${label}</label>`;
+  if(type=='img'){const u=okImg(val);return `<div class="wide"><label>${label}</label><div class="im">${u?`<img src="${esc(u)}" alt="">`:'<span class="note">بدون صورة</span>'}<label class="mini" style="display:inline-flex;align-items:center">ارفع صورة<input type="file" accept="image/*" hidden data-up="${path}"></label>${u?`<button type="button" class="mini" data-clr="${path}">شيل الصورة</button>`:''}</div></div>`}
+  if(type=='tags')return `<label class="wide">${label}<input id="${id}" data-path="${path}" data-tags value="${esc((val||[]).join('، '))}"></label>`;
+  return `<label>${label}<input id="${id}" data-path="${path}" value="${esc(val)}"></label>`;
+};
+const getP=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+const setP=(p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((o,k)=>o[k],D)[last]=v};
+function drawEditors(){
+  $('ed-txt').innerHTML=`<div class="it">${TXT.map(([k,l,t])=>inp('text.'+k,[k,l,t],D.text[k]??T0[k]??'')).join('')}</div>`;
+  for(const [id,cfg] of Object.entries(LISTS)){
+    const arr=D[cfg.key]||[];
+    $('ed-'+id).innerHTML=arr.map((it,i)=>`<div class="it">${cfg.fields.map(f=>inp(cfg.key+'.'+i+'.'+f[0],f,it[f[0]])).join('')}<div class="ops"><button type="button" data-mv="${cfg.key}.${i}.-1">↑ فوق</button><button type="button" data-mv="${cfg.key}.${i}.1">↓ تحت</button><button type="button" class="del" data-rm="${cfg.key}.${i}">حذف</button></div></div>`).join('')+`<div><button type="button" class="btn o" data-add="${id}">+ أضف</button></div>`;
+  }
+  $('ed-names').value=(D.names||[]).join('\n');
+  drawCalAdm();
+}
+const adm=$('adm');
+adm.addEventListener('input',e=>{const t=e.target;
+  if(t.id=='ed-names'){D.names=t.value.split('\n').map(s=>s.trim()).filter(Boolean);markDirty();return}
+  const p=t.dataset.path;if(!p)return;
+  setP(p,t.type=='checkbox'?t.checked:t.hasAttribute('data-tags')?t.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean):t.value);markDirty();
+});
+adm.addEventListener('change',async e=>{const t=e.target;
+  if(t.type=='checkbox'&&t.dataset.path){setP(t.dataset.path,t.checked);markDirty()}
+  if(t.dataset.up){const f=t.files[0];t.value='';if(!f||!assets)return;
+    $('save-st').textContent='نرفع الصورة…';$('savebar').hidden=false;
+    try{const c=await toCanvas(f,1600);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));const a=await assets.upload(b);setP(t.dataset.up,'/_blob/'+a.id);markDirty();drawEditors()}catch(_){$('save-st').textContent='تعذّر رفع الصورة.'}
+  }
+});
+adm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clr){setP(b.dataset.clr,'');markDirty();drawEditors()}
+  if(b.dataset.rm){const [k,i]=b.dataset.rm.split('.');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟';return}D[k].splice(+i,1);markDirty();drawEditors()}
+  if(b.dataset.mv){const [k,i,d]=b.dataset.mv.split('.');const a=D[k],j=+i+ +d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];markDirty();drawEditors()}
+  if(b.dataset.add){const cfg=LISTS[b.dataset.add];(D[cfg.key]=D[cfg.key]||[]).push(cfg.blank());markDirty();drawEditors()}
+});
+$('undo').addEventListener('click',()=>{D=clone(SITE);dirty=false;$('savebar').hidden=true;drawEditors()});
+$('save').addEventListener('click',async()=>{
+  $('save-st').textContent='نحفظ…';
+  try{await db.doc('site/content').set(D);dirty=false;$('save-st').textContent='انحفظ وانشر على الموقع ✓';setTimeout(()=>{if(!dirty)$('savebar').hidden=true},2500)}catch(err){$('save-st').textContent=err&&err.code=='invalid_argument'?'ما عندك صلاحية الحفظ.':'تعذّر الحفظ، جرّب مرة ثانية.'}
+});
+
+/* gallery admin */
+let ag='';
+const ast=t=>{const e=$('ag-st');if(e)e.textContent=t||''};
+function drawGList(){
+  $('glist').innerHTML=events.length?events.map(e=>`<button type="button" data-g="${esc(e.id)}" aria-pressed="${e.id==ag}"><b>${esc(e.name)}</b><small>${e.type=='wedding'?'عرس':'مناسبة'} ، ${AR(e.count||0)} صورة${e.pub===false?' ، مخفي':''}</small></button>`).join(''):'<p class="note">ما فيه معارض للحين.</p>';
+  if(ag)drawGEdit();
+}
+function drawGEdit(){
+  const e=events.find(x=>x.id==ag);if(!e){$('gedit').innerHTML='<p class="empty2">اختر معرض من القائمة أو أضف معرض جديد.</p>';return}
+  if($('gedit').dataset.g==ag){$('ag-count').textContent=AR(e.count||0)+' صورة';renderGrid(photos,'',true);return}
+  $('gedit').dataset.g=ag;
+  $('gedit').innerHTML=`<div class="pcard" style="position:static;gap:12px">
+    <div class="arow"><label>الاسم<input id="ag-name" value="${esc(e.name)}"></label><label>التاريخ<input id="ag-date" type="date" value="${esc(e.date||'')}"></label>
+    <label>النوع<select id="ag-type"><option value="wedding"${e.type=='wedding'?' selected':''}>عرس</option><option value="event"${e.type!='wedding'?' selected':''}>مناسبة</option></select></label></div>
+    <label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ag-pub" style="width:22px;min-height:22px"${e.pub!==false?' checked':''}>منشور للزوار (شيل الصح عشان تخفيه)</label>
+    <div class="arow"><label>رمز المعرض الخاص (اتركه فاضي إذا المعرض مفتوح)<input id="ag-code" value="${esc(e.code||'')}" autocomplete="off"></label><label>رابط البث المباشر (يبدأ بـ https)<input id="ag-live" dir="ltr" value="${esc(e.live||'')}" placeholder="https://youtube.com/live/..."></label></div>
+    <div class="arow"><button class="btn c" type="button" id="ag-save">احفظ بيانات المعرض</button><a class="btn o" href="#g-${esc(e.id)}">افتح المعرض</a><button class="btn o" type="button" id="ag-del" style="color:#D93E55">احذف المعرض وصوره</button></div>
+  </div>
+  <div class="pcard" style="position:static;margin-top:16px">
+    <h3>كود QR للمعرض</h3>
+    <div class="qrbox"><div class="qr" id="ag-qr"></div><div style="display:grid;gap:8px;min-width:0"><p class="note">اطبعه على الطاولات أو الدعوة أو اعرضه على الشاشة. المعزوم يمسحه ويفتح المعرض على طول.</p><p class="note" id="ag-link" dir="ltr" style="overflow-wrap:anywhere"></p><div class="arow"><button class="btn c" type="button" id="ag-qrdl">نزّل QR للطباعة</button><button class="btn o" type="button" id="ag-copy">انسخ الرابط</button></div></div></div>
+  </div>
+  <div class="pcard" style="position:static;margin-top:16px">
+    <h3>صور المعرض <span class="note" id="ag-count">${AR(e.count||0)} صورة</span></h3>
+    <label class="btn c big2">ارفع صور (تقدر تختار مجموعة مرة وحدة)<input id="ag-files" type="file" accept="image/*" multiple hidden></label>
+    <div class="pbar" id="ag-bar" hidden><i></i></div>
+    <p class="note" id="ag-st">نجهّز بصمات الوجوه تلقائيًا وقت الرفع، فخلّ الصفحة مفتوحة لين يخلص.</p>
+  </div>
+  <div class="pgrid" id="ag-grid" style="margin-top:16px"></div>`;
+  pick(ag);renderGrid(photos,'',true);drawQR(e);
+}
+$('glist').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;ag=b.dataset.g;$('gedit').dataset.g='';drawGList()});
+$('ng-add').addEventListener('click',async()=>{
+  const name=$('ng-name').value.trim();if(!name){$('ng-name').focus();return}
+  try{const r=await db.collection('events').add({name,date:$('ng-date').value||'',type:$('ng-type').value,pub:true,count:0,cover:'',at:Date.now()});$('ng-name').value='';ag=r.id;$('gedit').dataset.g='';}catch(_){alertBox('ما قدرنا نضيف المعرض.')}
+});
+const alertBox=t=>{$('gedit').insertAdjacentHTML('afterbegin',`<p class="note" style="color:#D93E55">${esc(t)}</p>`)};
+$('gedit').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const ev=events.find(x=>x.id==ag);if(!ev)return;
+  if(b.id=='ag-save'){const lv=$('ag-live').value.trim();if(lv&&!safeUrl(lv)){ast('رابط البث لازم يبدأ بـ https://');return}
+    try{await db.doc('events/'+ag).update({name:$('ag-name').value.trim()||ev.name,date:$('ag-date').value||'',type:$('ag-type').value,pub:$('ag-pub').checked,code:$('ag-code').value.trim(),live:lv});ast('انحفظ ✓')}catch(_){ast('تعذّر الحفظ.')}}
+  if(b.id=='ag-copy'){try{await navigator.clipboard.writeText(galUrl(ev));b.textContent='تم النسخ ✓'}catch(_){b.textContent='انسخه من فوق'}}
+  if(b.id=='ag-qrdl'){qrPng(ev)}
+  if(b.id=='ag-del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ تنحذف كل الصور نهائيًا';return}
+    const ps=photos.slice();ast('نحذف…');for(const p of ps){try{await db.doc('photos/'+p.id).delete();await assets.delete(p.asset).catch(()=>{})}catch(_){}}
+    try{await db.doc('events/'+ag).delete()}catch(_){}ag='';$('gedit').dataset.g='';drawGEdit()}
+  if(b.dataset.cov){try{await db.doc('events/'+ag).update({cover:b.dataset.cov});ast('تغيّر الغلاف ✓')}catch(_){}}
+  if(b.dataset.del){const id=b.dataset.del;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟';return}
+    const p=photos.find(x=>x.id==id);try{await db.doc('photos/'+id).delete();if(p)await assets.delete(p.asset).catch(()=>{});
+      const rest=photos.filter(x=>x.id!=id);await db.doc('events/'+ag).update({count:rest.length,cover:ev.cover==p?.asset?(rest[0]?.asset||''):ev.cover})}catch(_){ast('ما قدرنا نحذف الصورة.')}}
+});
+$('gedit').addEventListener('change',async e=>{
+  if(e.target.id!='ag-files')return;
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  const ev=ag;let F;try{F=await loadFA(ast)}catch(_){ast('تعذّر تجهيز التعرّف على الوجوه.');return}
+  let ok=0,bad=0,first='';const bar=$('ag-bar');bar.hidden=false;
+  for(let i=0;i<files.length;i++){
+    ast('نرفع '+AR(i+1)+' من '+AR(files.length)+'…');
+    try{
+      const c=await toCanvas(files[i],2000);
+      const det=await F.detectAllFaces(c,new F.SsdMobilenetv1Options({minConfidence:.45})).withFaceLandmarks().withFaceDescriptors();
+      const faces=det.slice(0,60).map(d=>Array.from(d.descriptor,v=>Math.round(v*1e4)/1e4));
+      const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));c.width=c.height=0;
+      const a=await assets.upload(b);if(!first)first=a.id;
+      await db.collection('photos').add({ev,asset:a.id,faces,n:faces.length,at:Date.now()});ok++;
+    }catch(err){bad++;if(err&&err.code=='quota_exceeded'){ast('امتلأت مساحة التخزين.');break}}
+    bar.firstChild.style.width=Math.round((i+1)/files.length*100)+'%';
+  }
+  bar.hidden=true;
+  const e0=events.find(x=>x.id==ev);
+  try{await db.doc('events/'+ev).update({count:(e0?.count||0)+ok,cover:e0?.cover||first})}catch(_){}
+  ast('تم رفع '+AR(ok)+' صورة'+(bad?' وتعذّر '+AR(bad):'')+'.');
+});
+
+/* QR */
+const galUrl=e=>String((SITE.text||{}).siteUrl||T0.siteUrl).replace(/#.*$/,'')+'#g-'+e.id;
+let qrLib=null;
+function loadQR(){return qrLib||(qrLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='js/qrcode.js';s.onload=()=>res(window.qrcode);s.onerror=()=>{qrLib=null;rej()};document.head.appendChild(s)}))}
+async function drawQR(e){
+  $('ag-link').textContent=galUrl(e);
+  try{const Q=await loadQR();const q=Q(0,'M');q.addData(galUrl(e));q.make();$('ag-qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(_){$('ag-qr').textContent='تعذّر إنشاء الكود'}
+}
+async function qrPng(e){
+  try{const Q=await loadQR();const q=Q(0,'M');q.addData(galUrl(e));q.make();
+    const n=q.getModuleCount(),cs=Math.floor(900/n),W=cs*n+160,H=W+190;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111014';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(80+k*cs,80+r*cs,cs,cs);
+    x.textAlign='center';x.direction='rtl';x.font='700 44px Alexandria, sans-serif';x.fillText(e.name,W/2,W+50);
+    x.font='500 32px "IBM Plex Sans Arabic", sans-serif';x.fillStyle='#B02F8C';x.fillText('امسح الكود وصوّر سيلفي، وتطلع لك صورك',W/2,W+110);
+    x.fillStyle='#666';x.font='500 26px Alexandria, sans-serif';x.fillText('كلمة للإنتاج الفني والمرئي',W/2,W+160);
+    const b=await new Promise(r=>c.toBlob(r,'image/png'));
+    if(dl){try{await dl.save({filename:'qr-'+e.id+'.png',data:b});return}catch(_){}}
+    $('lb-img').src=c.toDataURL('image/png');$('lb-dl').hidden=true;$('lb-tip').textContent='اضغط مطوّلًا أو كلك يمين على الصورة واحفظها.';$('lb').showModal();
+  }catch(_){ast('تعذّر تنزيل الكود.')}
+}
+/* leads */
+let leads=[];
+function drawLeads(){
+  const nw=leads.filter(l=>l.st!='done').length;$('leadsN').textContent=nw?'('+AR(nw)+')':'';
+  if(!leads.length){$('leads').innerHTML='<p class="empty2">ما فيه طلبات للحين.</p>';return}
+  $('leads').innerHTML=leads.map(l=>{const ph=String(l.phone||'').replace(/\D/g,'');const when=l.at?new Date(l.at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'';
+    return `<div class="lead-it"><div class="top"><b>${esc(l.name||'بدون اسم')}</b><span class="st${l.st=='done'?' done':''}">${l.st=='done'?'تم التواصل':'جديد'}</span></div>
+    <div class="meta">${esc(l.svc||'')}${l.date?' ، تاريخ المناسبة '+esc(l.date):''} ، وصل ${esc(when)}</div>
+    ${l.msg?`<p>${esc(l.msg)}</p>`:''}
+    <div class="ops">${ph?`<a class="btn c" href="https://wa.me/${ph.length==8?'973'+ph:ph}">واتساب ${esc(l.phone)}</a>`:''}<button type="button" class="mini" data-lst="${esc(l.id)}">${l.st=='done'?'رجّعه جديد':'تم التواصل ✓'}</button><button type="button" class="mini" data-ldel="${esc(l.id)}" style="color:#D93E55">حذف</button></div></div>`}).join('');
+}
+$('leads').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lst){const l=leads.find(x=>x.id==b.dataset.lst);try{await db.doc('leads/'+l.id).update({st:l.st=='done'?'new':'done'})}catch(_){}}
+  if(b.dataset.ldel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟';return}try{await db.doc('leads/'+b.dataset.ldel).delete()}catch(_){}}
+});
+/* booking admin */
+const calAdmS={m:new Date(new Date().getFullYear(),new Date().getMonth(),1),sel:''};
+function drawCalAdm(){
+  if(!D)return;
+  calendar($('calAdm'),calAdmS,{admin:true,booked:()=>D.booked||[],pick:k=>{const a=D.booked=D.booked||[];const i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);a.sort();calAdmS.sel='';markDirty();drawCalAdm()}});
+  const up=(D.booked||[]).filter(k=>k>=ymd(new Date()));
+  $('bookN').textContent=up.length?'الأيام المحجوزة الجاية: '+up.join('، '):'ما فيه أيام محجوزة جاية.';
+}
+$('langBtn').textContent=lang=='en'?'ع':'EN';
+$('langBtn').addEventListener('click',()=>{try{localStorage.setItem('kalima-lang',lang=='en'?'ar':'en')}catch(_){}location.reload()});
+/* ---------- boot ---------- */
+(async()=>{
+  if(!window.claude?.use){drawGalleries('المعارض تشتغل على الموقع المنشور.');return}
+  db=await claude.use('db');
+  if(!db){drawGalleries('سجّل دخولك لعرض معارض الصور.');return}
+  [assets,dl]=await Promise.all([claude.use('assets'),claude.use('downloads')]);
+  isAdmin=!!assets;
+  document.body.classList.toggle('is-admin',isAdmin);
+  if(isAdmin){$('adm').hidden=false;$('adm-who').textContent='من هنا ترفع صور الأعراس والمناسبات، وتعدّل نصوص الموقع والخدمات والباقات والأعمال والعملاء. أي تعديل تحفظه ينزل على الموقع على طول.'}
+  else $('adm-who').textContent='هذي الصفحة لصاحب الشركة وفريقه فقط.';
+  db.doc('site/content').onSnapshot(s=>{
+    if(s.exists){const d=s.data();SITE={...clone(DEF),...clone(d),text:{...T0,...(d.text||{})}};renderSite()}
+    if(isAdmin&&!dirty){D=clone(SITE);drawEditors()}
+  },()=>{if(isAdmin&&!D){D=clone(SITE);drawEditors()}});
+  if(isAdmin){D=clone(SITE);drawEditors();
+    db.collection('leads').onSnapshot(s=>{leads=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));drawLeads()},()=>{});}
+  const t=setTimeout(()=>{if(!events.length)drawGalleries('المعارض تتأخر في التحميل…')},10000);
+  db.collection('events').onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(t);
+    events=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
+    drawGalleries();
+    if(location.hash.startsWith('#g-'))showGallery(location.hash.slice(3));
+  },()=>{clearTimeout(t);drawGalleries('تعذّر تحميل المعارض.')});
+})();
+}
+</script>
+</body>
+</html>
